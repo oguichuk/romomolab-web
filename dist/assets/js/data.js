@@ -15,12 +15,12 @@ window.ROMOMO_DATA = {
     icrosUrl: "https://icros.org/main/",
     mrsUrl: "https://mrs.or.kr/",
     address: {
-      ko: "서울특별시 마포구 와우산로 94",
-      en: "94 Wausan-ro, Mapo-gu, Seoul, Republic of Korea"
+      ko: "서울특별시 마포구 와우산로 94 / 화성시 효행구 효행로 399",
+      en: "94 Wausan-ro, Mapo-gu, Seoul / 399 Hyohaeng-ro, Hyohaeng-gu, Hwaseong-si, Republic of Korea"
     },
     hwaseongAddress: {
-      ko: "경기도 화성시 기안동 450-8 홍익대학교 4차산업혁명캠퍼스(SMRC, 10,000 m² 실외 테스트 필드)",
-      en: "450-8 Gian-dong, Hwaseong-si, Gyeonggi-do, Hongik Univ. SMRC (10,000+ m² Outdoor Test Field)"
+      ko: "화성시 효행구 효행로 399 홍익대학교 4차산업혁명캠퍼스(SMRC, 10,000 m² 실외 테스트 필드)",
+      en: "399 Hyohaeng-ro, Hyohaeng-gu, Hwaseong-si, Hongik Univ. SMRC (10,000+ m² Outdoor Test Field)"
     },
     affiliation: {
       ko: "홍익대학교 기계시스템디자인공학과 · 자율주행 지능로봇 전공 · 국제디자인전문대학원(IDAS)",
@@ -948,7 +948,7 @@ window.ROMOMO_DATA = {
     {
       image: "assets/images/smrc-field.jpg",
       name: { ko: "10,000 m² 실외 테스트 필드", en: "10,000+ m² Outdoor Test Field" },
-      desc: { ko: "경기도 화성시 기안동 홍익대학교 4차산업혁명캠퍼스 내 10,000 m² 규모 실외 포장·비포장 주행 시험장", en: "Over 10,000 m² of paved and off-road outdoor proving ground at Hongik University Hwaseong Campus." }
+      desc: { ko: "화성시 효행구 효행로 399 홍익대학교 4차산업혁명캠퍼스 내 10,000 m² 규모 실외 포장·비포장 주행 시험장", en: "Over 10,000 m² of paved and off-road outdoor proving ground at Hongik University Hwaseong Campus (399 Hyohaeng-ro)." }
     },
     {
       image: "assets/images/platforms-fleet.jpg",
