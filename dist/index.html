@@ -41,7 +41,7 @@
     }
   </script>
   <link rel="stylesheet" href="assets/css/layout.css?v=2">
-  <link rel="stylesheet" href="assets/css/main.css?v=2">
+  <link rel="stylesheet" href="assets/css/main.css?v=3">
   <script type="importmap">
     {
       "imports": {
@@ -203,18 +203,24 @@
       </div>
     </section>
 
-    <!-- 3. Unified Research & Platforms Showcase (No Redundant Split!) -->
+    <!-- 3. Unified Research & Platforms Showcase (Compact 1x4 Horizontal Scroller — Title & Keywords Only) -->
     <section class="feature-sec" id="research">
       <div class="container">
         <div class="sec-head">
           <div>
             <span class="sec-eyebrow">RESEARCH & PLATFORMS</span>
             <h2 class="sec-title" data-ko="연구 분야 및 주요 플랫폼" data-en="Research Areas and Platforms">연구 분야 및 주요 플랫폼</h2>
-            <p class="sec-desc" data-ko="기구 설계, 센서 인지, 자율주행 제어 및 산업 디자인을 연계하여 실제 운용 환경에서 검증되는 연구를 수행합니다." data-en="Integrating mechanical design, sensor perception, autonomous control, and industrial design across eight core platforms.">기구 설계, 센서 인지, 자율주행 제어 및 산업 디자인을 연계하여 실제 운용 환경에서 검증되는 연구를 수행합니다.</p>
+            <p class="sec-desc" data-ko="카드를 클릭하면 Research 페이지에서 상세 사양, 현장 사진 및 관련 논문을 확인할 수 있습니다." data-en="Click any platform card to view full specifications, field photos, and publications on the Research page.">카드를 클릭하면 Research 페이지에서 상세 사양, 현장 사진 및 관련 논문을 확인할 수 있습니다.</p>
           </div>
-          <a class="sec-more" href="research.html" data-ko="전체 10개 연구·사양 보기 →" data-en="All 10 Research Programs →">전체 10개 연구·사양 보기 →</a>
+          <div class="rail-head-actions">
+            <div class="rail-nav-btns" aria-label="Scroll research platforms">
+              <button type="button" class="rail-btn" id="researchPrevBtn" aria-label="Previous platforms">‹</button>
+              <button type="button" class="rail-btn" id="researchNextBtn" aria-label="Next platforms">›</button>
+            </div>
+            <a class="sec-more" href="research.html" data-ko="전체 10개 연구 보기 →" data-en="All 10 Programs →">전체 10개 연구 보기 →</a>
+          </div>
         </div>
-        <div class="research-grid" id="homeResearchUnified"></div>
+        <div class="research-rail" id="homeResearchUnified"></div>
       </div>
     </section>
 
@@ -344,16 +350,15 @@
         renderHomeNews(lang);
         renderHomePubs(lang);
 
-        // Unified 8-Card Research & Platforms Preview Grid (4x2 symmetry; full 10 on research.html)
-        document.getElementById("homeResearchUnified").innerHTML = D.research.slice(0, 8).map(r => `
-          <a class="research-card" href="research.html#${r.id}">
+        // Compact 1x4 Horizontal Research Rail (All 10 Programs — Title & Keywords Only; full details on research.html)
+        document.getElementById("homeResearchUnified").innerHTML = D.research.map(r => `
+          <a class="research-card is-compact" href="research.html#${r.id}">
             <div class="research-thumb">
               <img src="${r.image}" alt="${t(r.title)}" loading="lazy">
             </div>
             <div class="research-body">
               <span class="research-num">${r.num} · ${t(r.catLabel)}</span>
               <h3>${t(r.title)}</h3>
-              <p>${t(r.short)}</p>
               <div class="research-tags">
                 ${r.tags.slice(0, 3).map(tag => `<span class="chip chip-muted">${tag}</span>`).join("")}
               </div>
@@ -508,6 +513,24 @@
             renderHomePubs(window.ROMOMO.getLang());
           });
         });
+
+        const rail = document.getElementById("homeResearchUnified");
+        const prevRail = document.getElementById("researchPrevBtn");
+        const nextRail = document.getElementById("researchNextBtn");
+        if (rail && prevRail && nextRail) {
+          const scrollByPage = (dir) => {
+            const step = Math.max(rail.clientWidth * 0.85, 300);
+            if (dir > 0 && rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 8) {
+              rail.scrollTo({ left: 0, behavior: "smooth" });
+            } else if (dir < 0 && rail.scrollLeft <= 8) {
+              rail.scrollTo({ left: rail.scrollWidth, behavior: "smooth" });
+            } else {
+              rail.scrollBy({ left: dir * step, behavior: "smooth" });
+            }
+          };
+          prevRail.addEventListener("click", () => scrollByPage(-1));
+          nextRail.addEventListener("click", () => scrollByPage(1));
+        }
 
         resetTimer();
         renderHome(window.ROMOMO.getLang());
