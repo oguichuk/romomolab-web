@@ -812,10 +812,54 @@ button.studio-pill:hover {
 }
 
 @media (max-width: 640px) {
-  .hero { height: 440px; }
-  .hero-title { font-size: 26px; }
-  .hero-sub { font-size: 14.5px; }
+  .hero { height: 325px; }
+  .hero-overlay-wrap { padding-bottom: 48px; align-items: center; }
+  .hero-kicker { font-size: 10.5px; letter-spacing: 0.1em; margin-bottom: 6px; }
+  .hero-title { font-size: 21px; line-height: 1.28; }
+  .hero-sub {
+    font-size: 13px;
+    line-height: 1.52;
+    margin-top: 8px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .hero-meta-line { display: none; }
+  .hero-cta { margin-top: 14px; gap: 8px; }
+  .hero-cta .btn { height: 34px; padding: 0 12px; font-size: 12.5px; }
+  .hero-bottom-bar { padding: 12px 0 14px; }
+  .hero-progress { width: 76px; }
+  .hero-ctrl-btn { width: 26px; height: 26px; font-size: 12px; }
+  .studio-controls {
+    top: 10px;
+    left: 16px;
+    right: 16px;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+  #studioModelName { display: none; }
+  .studio-pill { height: 26px; padding: 0 9px; font-size: 11px; white-space: nowrap; }
+
+  .feed-sec { padding: 34px 0 38px; }
+  .feed-head h2 { font-size: 18px; }
+  .feed-tabs { gap: 12px; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
+  .feed-tabs::-webkit-scrollbar { display: none; }
+  .feed-tab { white-space: nowrap; font-size: 13px; }
+  .board-row a { padding: 11px 0; gap: 10px; }
+  .board-row-title { font-size: 13.5px; }
+  .board-row-date { font-size: 11.5px; }
+
+  .feature-sec,
+  .action-sec,
+  .about-band { padding: 38px 0; }
+  .rail-head-actions { width: 100%; justify-content: space-between; }
   .research-grid { grid-template-columns: 1fr; }
+  .about-copy h2 { font-size: 20px; }
+  .about-copy p { font-size: 14px; }
+  .about-stats { gap: 8px; }
+  .stat-item { padding: 13px 6px; }
+  .stat-item strong { font-size: 18px; }
+  .stat-item span { font-size: 11px; line-height: 1.35; }
   .partners-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .studio-controls { top: 14px; right: 16px; }
 }
