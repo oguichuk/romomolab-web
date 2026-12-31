@@ -13,7 +13,7 @@
   <link rel="icon" type="image/png" href="assets/images/favicon.png">
   <title>Research | ROMOMO Lab</title>
   <link rel="stylesheet" href="assets/css/layout.css?v=4">
-  <link rel="stylesheet" href="assets/css/subpage.css?v=4">
+  <link rel="stylesheet" href="assets/css/subpage.css?v=5">
 </head>
 <body data-page="research">
   <div id="siteHeaderMount"></div>
@@ -65,7 +65,7 @@
   <script>
     (function () {
       let activeCat = "all";
-      const expanded = new Set(["sonata-lv3", "withus-lv5"]);
+      const expanded = new Set();
       const activePhotoIdx = {};
 
       function renderResearchPage(lang) {
@@ -143,22 +143,11 @@
                     </div>
                   </div>
                   <div class="project-entry-actions">
-                    <button type="button" class="btn btn-sm btn-solid js-toggle-prog" data-id="${r.id}">
+                    <button type="button" class="btn-subtle-toggle js-toggle-prog" data-id="${r.id}">
                       ${isOpen
                         ? (lang === "ko" ? "상세 사양 접기 ↑" : "Hide Details ↑")
                         : (lang === "ko" ? "상세 사양 보기 ↓" : "View Details ↓")}
                     </button>
-                    ${r.videoId ? `
-                      <button type="button" class="btn btn-sm btn-line js-prog-video" data-vid="${r.videoId}" data-title="${t(r.title).replace(/"/g, "&quot;")}">
-                        ${t(r.videoLabel)}
-                      </button>
-                    ` : ""}
-                    <a class="btn btn-sm btn-line" href="${r.externalLink.href}" ${r.externalLink.href.startsWith("http") ? 'target="_blank" rel="noreferrer"' : ""}>
-                      ${t(r.externalLink.label)} ${r.externalLink.href.startsWith("http") ? "↗" : "→"}
-                    </a>
-                    <a class="btn btn-sm btn-line" href="${r.paperUrl}" target="_blank" rel="noreferrer">
-                      ${lang === "ko" ? "대표 논문 원문 ↗" : "Representative Paper ↗"}
-                    </a>
                   </div>
                 </div>
               </div>

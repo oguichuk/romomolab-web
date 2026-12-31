@@ -274,7 +274,6 @@ window.ROMOMO_DATA = {
       image: "assets/images/romodog-snow.jpg",
       photos: [
         { src: "assets/images/romodog-snow.jpg", caption: { ko: "ROMODOG 비정형 적설 환경 자율주행 (KRoC 2026)", en: "ROMODOG Navigating Unstructured Snow Course (KRoC 2026)" } },
-        { src: "assets/images/humanoid-sapiens.jpg", caption: { ko: "KRoC 2027 대비 로보티즈 사피엔스(Sapiens) 휴머노이드 플랫폼 도입", en: "ROBOTIS Sapiens Humanoid Platform for KRoC 2027" } },
         { src: "assets/images/romodog-snow-2.jpg", caption: { ko: "적설·빙판 험지 극복 주행 실험", en: "Off-Road Snow and Ice Traversal Test" } },
         { src: "assets/images/kroc-award.jpg", caption: { ko: "제21회 KRoC 2026 사족보행 자율주행 부문 대상 시상", en: "KRoC 2026 Quadruped Autonomous Division Grand Prize" } },
         { src: "assets/images/kroc-team.jpg", caption: { ko: "KRoC 2026 ROMODOG 출전 팀 단체 기념사진", en: "Team ROMODOG at KRoC 2026" } }
@@ -332,8 +331,7 @@ window.ROMOMO_DATA = {
       photos: [
         { src: "assets/images/delivery-slam.jpg", caption: { ko: "홍익대 SLAM 기반 실외 완전자율주행 배달 로봇 (250 kg, 3 kW AC)", en: "SLAM-Based Full Autonomous Outdoor Delivery Robot (250 kg)" } },
         { src: "assets/images/escort-robot.jpg", caption: { ko: "자율주행 안심귀가·에스코트 로봇 실물 프로토타입 제작", en: "Autonomous Escort Robot Hardware Prototype" } },
-        { src: "assets/images/escort-concept.jpg", caption: { ko: "사용자 음성·시각 인터랙션(HRI) 기반 안심귀가 로봇 디자인", en: "HRI and Audio Interaction Design for Escort Robot" } },
-        { src: "assets/images/romo-b-cad.jpg", caption: { ko: "4WS/4WD 공용 자율주행 플랫폼 ROMO-B 베이스 모듈", en: "ROMO-B 4WS/4WD Modular Autonomous Base Platform" } }
+        { src: "assets/images/escort-concept.jpg", caption: { ko: "사용자 음성·시각 인터랙션(HRI) 기반 안심귀가 로봇 디자인", en: "HRI and Audio Interaction Design for Escort Robot" } }
       ],
       title: { ko: "라스트마일 SLAM 자율주행 배달 및 안심귀가 로봇", en: "Last-Mile SLAM Delivery and Autonomous Escort Robots" },
       short: {
@@ -386,8 +384,6 @@ window.ROMOMO_DATA = {
       photos: [
         { src: "assets/images/amr-multi.jpg", caption: { ko: "다중 AMR 중앙 관제용 이동 플랫폼 2대", en: "Dual AMR Platforms for Centralized RF Supervisory Control" } },
         { src: "assets/images/mrs-talk-lee.jpg", caption: { ko: "제6회 국방로봇학회 RF 다중 무인 플랫폼 관제 구두발표 (이상희)", en: "Oral Presentation on Multi-Platform RF Control (Sanghui Lee)" } },
-        { src: "assets/images/mrs-award.jpg", caption: { ko: "제6회 국방로봇학회 우수포스터상 시상 (김봉상)", en: "Best Poster Award at 6th Defense Robotics Conference" } },
-        { src: "assets/images/mrs-cert.jpg", caption: { ko: "휠 슬립 검출 및 차동 잠금장치 제어 우수포스터상 상장", en: "Best Poster Award Certificate (Wheel-Slip & Diff-Lock Control)" } },
         { src: "assets/images/ugv-chassis.jpg", caption: { ko: "비정형 환경 주행용 대형 전동 UGV 차대 시험", en: "Large Electric UGV Chassis Off-Road Test" } }
       ],
       title: { ko: "비정형 환경 UGV 및 다중 AMR 중앙 관제 시스템", en: "Unstructured-Environment UGV and Multi-AMR Supervisory Control" },
@@ -495,14 +491,12 @@ window.ROMOMO_DATA = {
       image: "assets/images/defense-ugv.jpg",
       photos: [
         { src: "assets/images/defense-ugv.jpg", caption: { ko: "고하중 국방 경계 로봇 야외 험지 주행 시험", en: "Heavy-Payload Border Guard UGV Field Trial" } },
-        { src: "assets/images/snowbot.jpg", caption: { ko: "특수 서비스 자율주행 로봇 Snowbot 야간 실증", en: "Snowbot Autonomous Service Vehicle Night Test" } },
-        { src: "assets/images/mrs-talk-kim.jpg", caption: { ko: "제6회 국방로봇학회 전방 지형 거칠기 기반 능동 속도 제어 발표 (김정은)", en: "Oral Presentation on Terrain-Roughness Active Speed Control (Jungeun Kim)" } },
-        { src: "assets/images/mrs-talk-paik.jpg", caption: { ko: "제6회 국방로봇학회 LiDAR-IMU 3D 매핑 궤적 왜곡 개선 발표 (백승태)", en: "Oral Presentation on LiDAR-IMU 3D Mapping Improvement (Seungtae Paik)" } }
+        { src: "assets/images/snowbot.jpg", caption: { ko: "특수 서비스 자율주행 로봇 Snowbot 야간 실증", en: "Snowbot Autonomous Service Vehicle Night Test" } }
       ],
       title: { ko: "국방 경계·순찰 로봇 및 특수 서비스 이동체 (Border Guard · Snowbot)", en: "Defense Patrol UGVs and Special-Purpose Service Robots" },
       short: {
-        ko: "포장·비포장 노면을 주행하는 고하중 국방 경계 로봇(자중 400 kg, 적재 500 kg)과 야간 자율 제설·특수 서비스 로봇(Snowbot), 공원용 자율주행 셔틀을 개발합니다.",
-        en: "Heavy-payload autonomous border-guard UGV (400 kg weight, 500 kg payload), autonomous night-operation Snowbot service vehicle, and designated-area autonomous shuttles."
+        ko: "포장·비포장 노면을 주행하는 고하중 국방 경계 로봇(자중 400 kg, 적재 500 kg)과 야간 자율 제설·특수 서비스 로봇(Snowbot)을 개발합니다.",
+        en: "Heavy-payload autonomous border-guard UGV (400 kg weight, 500 kg payload) and autonomous night-operation Snowbot service vehicle."
       },
       goals: {
         ko: [

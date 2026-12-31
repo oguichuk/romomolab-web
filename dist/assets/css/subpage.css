@@ -534,6 +534,23 @@
   padding-top: 8px;
 }
 
+.btn-subtle-toggle {
+  border: 0;
+  background: transparent;
+  padding: 4px 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: color var(--transition);
+}
+
+.btn-subtle-toggle:hover {
+  color: var(--brand);
+}
+
 .project-drawer {
   border-top: 1px solid var(--line);
   background: var(--bg-alt);
