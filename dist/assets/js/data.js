@@ -1090,7 +1090,7 @@ window.ROMOMO_DATA = {
     { name: "홍익대학교", sub: { ko: "Hongik University", en: "Hongik University" }, logo: "assets/images/logos/hongik.svg", href: "https://www.hongik.ac.kr/" },
     { name: "제어로봇시스템학회", sub: { ko: "ICROS", en: "ICROS" }, logo: "assets/images/logos/icros.png", href: "https://icros.org/main/" },
     { name: "한국로봇학회", sub: { ko: "KROS", en: "KROS" }, logo: "assets/images/logos/kros.png", href: "https://kros.org/" },
-    { name: "국방로봇학회", sub: { ko: "MRS · 국방로봇학회", en: "Military Robotics Society" }, logo: "assets/images/logos/mrs.svg", href: "https://mrs.or.kr/" },
+    { name: "국방로봇학회", sub: { ko: "MRS · 국방로봇학회", en: "Military Robotics Society" }, logo: "assets/images/logos/mrs.png", href: "https://mrs.or.kr/" },
     { name: "DBpia", sub: { ko: "연구실 논문 아카이브", en: "Publication Archive" }, logo: "assets/images/logos/dbpia.png", href: "https://www.dbpia.co.kr/author/authorDetail?ancId=5456060" },
     { name: "홍익대 IDAS", sub: { ko: "국제디자인전문대학원", en: "Smart Design Eng." }, logo: "assets/images/logos/idas.svg", href: "https://idas.hongik.ac.kr/" }
   ]
