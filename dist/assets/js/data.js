@@ -710,7 +710,7 @@ window.ROMOMO_DATA = {
         nameKo: "TRAMO",
         nameEn: "TRAMO",
         dept: { ko: "로봇 · 모빌리티 기술 협력 기관", en: "Robotics & Mobility Industry Partner" },
-        logo: "assets/images/logos/tramo.svg",
+        logo: "assets/images/logos/tramo.png",
         href: ""
       }
     ],
