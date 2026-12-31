@@ -1287,7 +1287,8 @@
 }
 
 @media (max-width: 760px) {
-  .news-inline-gallery {
+  .news-inline-gallery,
+  .news-split-col .news-inline-gallery {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -1410,11 +1411,14 @@
 @media (max-width: 1024px) {
   .pillar-grid,
   .project-drawer-grid,
-  .news-feature-grid,
   .facility-photo-grid,
   .pi-bio-grid,
   .partner-faculty-grid {
     grid-template-columns: 1fr;
+  }
+  .news-feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
   }
   .roadmap-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
