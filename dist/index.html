@@ -212,7 +212,7 @@
             <h2 class="sec-title" data-ko="연구 분야 및 주요 플랫폼" data-en="Research Areas and Platforms">연구 분야 및 주요 플랫폼</h2>
             <p class="sec-desc" data-ko="기구 설계, 센서 인지, 자율주행 제어 및 산업 디자인을 연계하여 실제 운용 환경에서 검증되는 연구를 수행합니다." data-en="Integrating mechanical design, sensor perception, autonomous control, and industrial design across eight core platforms.">기구 설계, 센서 인지, 자율주행 제어 및 산업 디자인을 연계하여 실제 운용 환경에서 검증되는 연구를 수행합니다.</p>
           </div>
-          <a class="sec-more" href="research.html" data-ko="전체 연구·사양 보기 →" data-en="All Research & Specs →">전체 연구·사양 보기 →</a>
+          <a class="sec-more" href="research.html" data-ko="전체 10개 연구·사양 보기 →" data-en="All 10 Research Programs →">전체 10개 연구·사양 보기 →</a>
         </div>
         <div class="research-grid" id="homeResearchUnified"></div>
       </div>
@@ -344,8 +344,8 @@
         renderHomeNews(lang);
         renderHomePubs(lang);
 
-        // Unified 6-Card Research & Platforms Grid
-        document.getElementById("homeResearchUnified").innerHTML = D.research.map(r => `
+        // Unified 8-Card Research & Platforms Preview Grid (4x2 symmetry; full 10 on research.html)
+        document.getElementById("homeResearchUnified").innerHTML = D.research.slice(0, 8).map(r => `
           <a class="research-card" href="research.html#${r.id}">
             <div class="research-thumb">
               <img src="${r.image}" alt="${t(r.title)}" loading="lazy">

@@ -65,7 +65,7 @@
   <script>
     (function () {
       let activeCat = "all";
-      const expanded = new Set(["full-scale-av", "autonomous-racing"]);
+      const expanded = new Set(["sonata-lv3", "withus-lv5"]);
       const activePhotoIdx = {};
 
       function renderResearchPage(lang) {
@@ -85,7 +85,7 @@
         // Category Filters
         const cats = [
           { key: "all", label: lang === "ko" ? `전체 (${D.research.length})` : `All (${D.research.length})` },
-          { key: "vehicle", label: lang === "ko" ? "자율주행 차량" : "Vehicles" },
+          { key: "vehicle", label: lang === "ko" ? "자율주행 차량·셔틀" : "Vehicles & Shuttles" },
           { key: "legged", label: lang === "ko" ? "4족보행·휴머노이드" : "Legged" },
           { key: "ugv", label: lang === "ko" ? "UGV·국방·AMR" : "UGV & AMR" },
           { key: "pbm", label: lang === "ko" ? "PBM·디자인" : "PBM & Design" },

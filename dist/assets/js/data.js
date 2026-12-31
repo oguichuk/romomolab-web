@@ -49,65 +49,170 @@ window.ROMOMO_DATA = {
     { domain: "Design / HRI", items: ["Robot & PBV Design", "HRI", "Robot UI / UX", "Signage & Service Mobility"] }
   ],
 
-  /* Unified Research Areas & Major Platforms (Full-Scale AV/Shuttles -> Scale Racing -> Legged -> Delivery/UGV/PBM/Defense/UAV) */
+  /* Unified Research Areas & Major Platforms (10 Dedicated Programs) */
   research: [
     {
-      id: "full-scale-av",
+      id: "sonata-lv3",
       num: "01",
       category: "vehicle",
-      catLabel: { ko: "실차 자율주행 · 셔틀", en: "Full-Scale AV & Shuttles" },
+      catLabel: { ko: "실차 자율주행 (LV3)", en: "Full-Size AV (LV3)" },
       period: "ONGOING",
       image: "assets/images/sonata-lv3.jpg",
       photos: [
-        { src: "assets/images/sonata-lv3.jpg", caption: { ko: "현대 쏘나타 기반 LV3 실차 자율주행 차량 (LiDAR · GNSS · Camera 통합)", en: "Hyundai Sonata LV3 Full-Size Autonomous Vehicle" } },
-        { src: "assets/images/shuttle-lv5.jpg", caption: { ko: "라스트마일 LV5 완전자율주행 셔틀 (WITH:US)", en: "Last-Mile Level 5 Full Autonomous Shuttle (WITH:US)" } },
-        { src: "assets/images/shuttle-lv5-field.jpg", caption: { ko: "LV5 완전자율주행 셔틀 실외 주행 평가", en: "Outdoor Field Testing of Level 5 Autonomous Shuttle" } },
-        { src: "assets/images/park-shuttle.jpg", caption: { ko: "공원·지정구역 8인승 자율주행 셔틀 (OEM 공동개발, 5000×2300×2500 mm)", en: "8-Passenger Autonomous Shuttle for Park & Designated Areas" } }
+        { src: "assets/images/sonata-lv3.jpg", caption: { ko: "현대 쏘나타 기반 LV3 실차 자율주행 차량 (홍익대학교)", en: "Hyundai Sonata LV3 Full-Size Autonomous Vehicle" } },
+        { src: "assets/images/sonata-arch.jpg", caption: { ko: "쏘나타 자율주행 제어 아키텍처 (VLP-16/32 · PwrPak7D-E2 · WAVE V2X · UMS 보드)", en: "Sonata Autonomous System Architecture (LiDAR, GNSS/INS, V2X, UMS Boards)" } },
+        { src: "assets/images/sonata-course.jpg", caption: { ko: "실차 자율주행 시험 코스 및 정밀도로지도 구간", en: "Full-Scale Autonomous Vehicle Proving Track & HD-Map Route" } }
       ],
-      title: { ko: "실차 자율주행 승용차 및 완전자율주행 셔틀 (Sonata LV3 · LV5 Shuttle)", en: "Full-Size Autonomous Sedan and Level 5 Shuttles (Sonata LV3 & LV5)" },
+      title: { ko: "현대 쏘나타 LV3 실차 자율주행 차량 (Sonata Autonomous Vehicle)", en: "Hyundai Sonata LV3 Full-Size Autonomous Vehicle" },
       short: {
-        ko: "현대 쏘나타 기반 LV3 실차 자율주행 차량, 라스트마일 LV5 완전자율주행 셔틀 및 공원·지정구역 8인승 셔틀의 차대·전장 통합부터 도심·지정구역 자율주행 제어까지 연구합니다.",
-        en: "System integration and autonomous driving control for a Hyundai Sonata LV3 sedan, Level 5 last-mile shuttles, and an 8-passenger OEM-co-developed park autonomous shuttle."
+        ko: "양산 승용차(현대 쏘나타)를 기반으로 LiDAR·Dual Camera·RTK-GNSS/INS·WAVE V2X 센서와 자체 UMS 제어 보드를 통합하여 도심·실도로 LV3 자율주행 알고리즘을 연구합니다.",
+        en: "Level 3 autonomous driving research on a production Hyundai Sonata integrating LiDAR, dual cameras, RTK-GNSS/INS, WAVE V2X, and custom UMS control boards."
       },
       goals: {
         ko: [
-          "실차 승용차(쏘나타 LV3) 및 8인승 대형 전동 셔틀(2,000 kg)의 VCU·조향·제동 액추에이터 및 다중 센서 통합 구축",
-          "도심지·공원·지정구역 운행 환경에서의 정밀 측위, V2X·신호 인지 및 안정적 경로 추종 제어 검증"
+          "양산 승용차의 Classic CAN·조향(MDPS)·가감속(APS/BPS) 계통과 상위 자율주행 인지·판단 컴퓨터 간 신뢰성 있는 제어 인터페이스 구축",
+          "도심지 교차로·딜레마 존·동적 장애물 환경에서의 정밀 측위, 교통 신호 인지 및 안전 속도 제어 검증"
         ],
         en: [
-          "Integrate VCU, steering/braking actuation, and multi-sensor suites on full-size passenger cars and 2,000 kg shuttles.",
-          "Validate localization, traffic signal perception, and path-tracking control across urban and designated-area routes."
+          "Build a reliable high-level/low-level control interface across Classic CAN, steering, and throttle/brake actuators.",
+          "Validate urban localization, traffic-signal perception, and dilemma-zone speed control on real roads."
         ]
       },
       tech: {
         ko: [
-          "쏘나타 LV3: VLP-16/32 LiDAR, Dual Camera, RTK-GNSS/INS(PwrPak7D-E2), WAVE V2X 및 자체 UMS 제어 보드 통합",
-          "공원·지정구역 자율주행 셔틀: 5,000×2,300×2,500 mm, 8인승, 30 kWh 리튬배터리, 9.5 kW AC 구동 차대 직접 제작",
-          "라스트마일 LV5 자율주행 셔틀(국산·미국 플랫폼 보유) 기반 고정밀 지도 정합 및 승객 주행 안정성 평가"
+          "상위 계층(High Level): VLP-16/32 LiDAR, Dual Camera, PwrPak7D-E2 GNSS/INS, WAVE V2X, 다중 산업용 PC(Ethernet 연동)",
+          "하위 계층(Low Level): 자체 UMS Board 1(ASM/APM)·Board 2(BCM), VCU 및 Classic CAN·Control CAN 이중화 제어",
+          "LiDAR-정밀도로지도(HD Map) 병합, GNSS 헤딩 캘리브레이션, 딥러닝 기반 교통 신호 인지 및 딜레마 존 속도 제어"
         ],
         en: [
-          "Sonata LV3: VLP-16/32 LiDAR, dual cameras, PwrPak7D-E2 GNSS/INS, WAVE V2X, and custom UMS control boards",
-          "Park Autonomous Shuttle: 5,000×2,300×2,500 mm, 8-passenger, 30 kWh battery, 9.5 kW AC electric chassis",
-          "Level 5 autonomous shuttles (domestic & US platforms) for HD-map alignment and passenger ride-quality testing"
+          "High Level: VLP-16/32 LiDAR, dual cameras, PwrPak7D-E2 GNSS/INS, WAVE V2X, and dual industrial PCs over Ethernet",
+          "Low Level: Custom UMS Board 1 (ASM/APM) and Board 2 (BCM), VCU, and Classic/Control CAN integration",
+          "LiDAR-HD map alignment, GNSS heading calibration, real-time traffic signal detection, and dilemma-zone control"
         ]
       },
       outcomes: {
         ko: [
-          "실차 쏘나타 LV3, LV5 자율주행 셔틀(국산·미국) 및 8인승 공원용 셔틀 실외 주행 실증 완료",
-          "제어로봇시스템학회 논문지 (SCOPUS) LiDAR-정밀도로지도 병합·신호인지·딜레마 존 속도 제어 다수 게재"
+          "실차 쏘나타 LV3 자율주행 테스트베드 상시 운용 및 홍익 SMRC·도심 시험 구간 실도로 주행 검증",
+          "제어로봇시스템학회 논문지 (SCOPUS) 정밀도로지도 병합·신호인지·딜레마 존 속도 제어 다수 게재"
         ],
         en: [
-          "Completed outdoor autonomous driving validation across Sonata LV3, LV5 shuttles, and 8-passenger park shuttle",
-          "Multiple Journal of ICROS (SCOPUS) papers on LiDAR-HD map fusion, signal perception, and dilemma-zone control"
+          "Active full-size Sonata LV3 testbed validated on proving-ground and urban road courses",
+          "Multiple Journal of ICROS (SCOPUS) articles on HD-map fusion, signal recognition, and dilemma-zone control"
         ]
       },
-      tags: ["Sonata LV3", "LV5 Shuttle", "8-Passenger EV", "V2X & HD Map"],
+      tags: ["Sonata LV3", "VLP-32 LiDAR", "WAVE V2X", "HD Map"],
       externalLink: { label: { ko: "홍익 SMRC 실외 테스트 필드", en: "Hongik SMRC Proving Ground" }, href: "about.html#facilities" },
       paperUrl: "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11266665"
     },
     {
-      id: "autonomous-racing",
+      id: "withus-lv5",
       num: "02",
+      category: "vehicle",
+      catLabel: { ko: "완전자율주행 셔틀 (LV5)", en: "LV5 Autonomous Shuttle" },
+      period: "ONGOING",
+      image: "assets/images/shuttle-lv5.jpg",
+      photos: [
+        { src: "assets/images/shuttle-lv5.jpg", caption: { ko: "라스트마일 LV5 완전자율주행 셔틀 (WITH:US)", en: "Last-Mile Level 5 Full Autonomous Shuttle (WITH:US)" } },
+        { src: "assets/images/shuttle-lv5-field.jpg", caption: { ko: "WITH:US LV5 자율주행 셔틀 야외 실증 현장", en: "Outdoor Field Deployment of WITH:US Level 5 Shuttle" } },
+        { src: "assets/images/smrc-lab.jpg", caption: { ko: "홍익 SMRC 실내 격납고 내 LV5 자율주행 셔틀(국산·미국 플랫폼)", en: "Domestic and US Level 5 Autonomous Shuttles at Hongik SMRC" } }
+      ],
+      title: { ko: "위더스(WITH:US) LV5 완전자율주행 셔틀 (Full Autonomous Shuttle)", en: "WITH:US Level 5 Full Autonomous Shuttle (Last-Mile Mobility)" },
+      short: {
+        ko: "운전석·스티어링 휠이 없는 라스트마일 LV5 완전자율주행 셔틀(WITH:US, 국산·미국 플랫폼 보유)을 기반으로 도심·비포장·캠퍼스 환경의 무인 셔틀 자율주행과 승객 서비스를 연구합니다.",
+        en: "Driverless Level 5 last-mile shuttle research on WITH:US (domestic and US shuttle platforms), covering perception, localization, path planning, and passenger-service operations."
+      },
+      goals: {
+        ko: [
+          "운전자 개입이 없는 LV5 완전자율주행 셔틀의 다중 센서 측위, 동적 보행자·차량 회피 및 정밀 정차 제어 확립",
+          "도심 라스트마일, 캠퍼스 및 비포장 구간을 아우르는 무인 셔틀 실증과 원격 관제 연계 연구"
+        ],
+        en: [
+          "Establish multi-sensor localization, pedestrian/vehicle avoidance, and precision docking for driverless LV5 shuttles.",
+          "Validate autonomous shuttle operations and remote supervision across urban, campus, and unpaved routes."
+        ]
+      },
+      tech: {
+        ko: [
+          "국내 최초 상용화형 LV5 완전자율주행 셔틀 WITH:US 및 미국형 LV5 자율주행 셔틀 플랫폼 보유·운용",
+          "루프 통합형 3D LiDAR·GNSS·비전 센서 퓨전 기반 실시간 객체 좌표 생성 및 전역 경로 회귀 알고리즘",
+          "승객 탑승 환경에서의 저충격 가감속 프로파일, 디지털 트윈 연동 및 비상 안전 정지(Fail-Safe) 제어"
+        ],
+        en: [
+          "In-house operation of domestic WITH:US LV5 autonomous shuttle and US-spec LV5 shuttle platforms",
+          "Roof-integrated 3D LiDAR, GNSS, and vision fusion with dynamic obstacle avoidance and global path recovery",
+          "Smooth passenger acceleration profiles, digital-twin integration, and fail-safe emergency stop control"
+        ]
+      },
+      outcomes: {
+        ko: [
+          "홍익 SMRC 및 실외 시험 구간에서 WITH:US LV5 셔틀 포장·비포장 자율주행 실증 수행",
+          "제어로봇시스템학회 논문지 (SCOPUS) 실시간 객체 회피·전역 경로 회귀 및 디지털 트윈 연동 논문 발표"
+        ],
+        en: [
+          "Validated WITH:US LV5 autonomous shuttle across paved and unpaved proving-ground routes",
+          "Published papers in Journal of ICROS (SCOPUS) and KSAE on obstacle avoidance and digital-twin integration"
+        ]
+      },
+      tags: ["WITH:US", "Level 5 Shuttle", "Last-Mile", "Digital Twin"],
+      externalLink: { label: { ko: "보유 플랫폼 인프라 보기", en: "View Lab Facilities" }, href: "about.html#facilities" },
+      paperUrl: "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11621144"
+    },
+    {
+      id: "park-shuttle",
+      num: "03",
+      category: "vehicle",
+      catLabel: { ko: "공원·지정구역 셔틀", en: "Park Autonomous Shuttle" },
+      period: "2023–2026",
+      image: "assets/images/park-shuttle.jpg",
+      photos: [
+        { src: "assets/images/park-shuttle.jpg", caption: { ko: "공원·지정구역 8인승 자율주행 셔틀 (BELLE FORET · OEM 공동개발)", en: "8-Passenger Autonomous Shuttle for Park & Designated Areas" } },
+        { src: "assets/images/park-shuttle-drive.jpg", caption: { ko: "자체 제작 8인승 셔틀 전동 조향·구동부 메커니즘 실물 조립", en: "In-House Electric Steering and Drive Assembly for 8-Passenger Shuttle" } },
+        { src: "assets/images/smrc-field.jpg", caption: { ko: "화성 SMRC 10,000 m² 실외 테스트 필드 주행 검증 환경", en: "10,000+ m² Outdoor Proving Ground at Hongik SMRC" } }
+      ],
+      title: { ko: "공원·지정구역 8인승 자율주행 셔틀 (OEM 공동개발)", en: "8-Passenger Autonomous Shuttle for Park and Designated Areas" },
+      short: {
+        ko: "리조트·공원·지정구역 운행을 목표로 OEM과 공동 개발한 8인승 대형 전동 자율주행 셔틀(5,000×2,300×2,500 mm, 2,000 kg)의 차대·구동부 설계 제작부터 실외 자율주행까지 수행했습니다.",
+        en: "OEM-co-developed 8-passenger electric autonomous shuttle (5,000×2,300×2,500 mm, 2,000 kg) engineered from chassis and drive fabrication to outdoor autonomous driving in parks and resorts."
+      },
+      goals: {
+        ko: [
+          "공원·리조트·관광지 등 지정구역 전용 8인승 대형 전동 셔틀의 고하중 차대, 조향 기구 및 30 kWh 전장 시스템 직접 개발",
+          "경사로·굴곡 도로·보행자 혼재 구간에서의 안정적인 저속 정밀 경로 추종 및 승하차 구간 자율 운행 구현"
+        ],
+        en: [
+          "Engineer heavy-duty chassis, steering actuation, and 30 kWh electric powertrain for an 8-passenger designated-area shuttle.",
+          "Deliver smooth low-speed path tracking and autonomous operation across slopes, curves, and pedestrian zones."
+        ]
+      },
+      tech: {
+        ko: [
+          "차량 제원: 5,000×2,300×2,500 mm, 중량 2,000 kg, 탑승 정원 8명(승객 8인승 캐빈 설계)",
+          "전동 파워트레인: 9.5 kW AC 유도모터 구동, 30 kWh 대용량 리튬 배터리 팩 및 자체 전동 조향 액추에이터 제작",
+          "지정구역 특화 다중 GNSS·LiDAR 측위, 보행자 안전 감속·정지 및 저속 고정밀 경로 추종 제어"
+        ],
+        en: [
+          "Dimensions & Capacity: 5,000×2,300×2,500 mm, 2,000 kg curb weight, 8-passenger enclosed cabin",
+          "Powertrain: 9.5 kW AC electric drive, 30 kWh lithium battery pack, and custom electric steering actuator",
+          "Multi-GNSS/LiDAR localization, pedestrian-safe deceleration, and precision path tracking for designated zones"
+        ]
+      },
+      outcomes: {
+        ko: [
+          "OEM 공동개발 8인승 공원용 자율주행 셔틀 실차 제작 및 실외 주행 시험 완료 (BELLE FORET 프로젝트)",
+          "대형 전동 셔틀 차대·조향·자율주행 통합 설계 노하우 확보 및 후속 목적기반모빌리티(PBV) 연구 연계"
+        ],
+        en: [
+          "Completed full-scale 8-passenger autonomous shuttle fabrication and outdoor field trials (BELLE FORET)",
+          "Established full-vehicle chassis, steering, and autonomy engineering foundations for follow-on PBV programs"
+        ]
+      },
+      tags: ["8-Passenger Shuttle", "30 kWh EV", "OEM Co-Dev", "BELLE FORET"],
+      externalLink: { label: { ko: "홍익 SMRC 실외 테스트 필드", en: "Hongik SMRC Proving Ground" }, href: "about.html#facilities" },
+      paperUrl: "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12858881"
+    },
+    {
+      id: "autonomous-racing",
+      num: "04",
       category: "vehicle",
       catLabel: { ko: "자율주행 레이싱 플랫폼", en: "Autonomous Racing" },
       period: "ONGOING",
@@ -164,7 +269,7 @@ window.ROMOMO_DATA = {
     },
     {
       id: "legged-autonomy",
-      num: "03",
+      num: "05",
       category: "legged",
       catLabel: { ko: "4족보행 · 휴머노이드", en: "Legged & Humanoid" },
       period: "2026–2027",
@@ -221,7 +326,7 @@ window.ROMOMO_DATA = {
     },
     {
       id: "delivery-escort",
-      num: "04",
+      num: "06",
       category: "ugv",
       catLabel: { ko: "배달 · 안심귀가 로봇", en: "Delivery & Escort Robots" },
       period: "2022–2026",
@@ -275,7 +380,7 @@ window.ROMOMO_DATA = {
     },
     {
       id: "unstructured-amr",
-      num: "05",
+      num: "07",
       category: "ugv",
       catLabel: { ko: "비정형 UGV · 다중 AMR", en: "UGV & Multi-AMR" },
       period: "ONGOING",
@@ -330,7 +435,7 @@ window.ROMOMO_DATA = {
     },
     {
       id: "pbr-design",
-      num: "06",
+      num: "08",
       category: "pbm",
       catLabel: { ko: "PBM · 농업 · 디자인", en: "PBM, Agri & Design" },
       period: "2024–2026",
@@ -385,7 +490,7 @@ window.ROMOMO_DATA = {
     },
     {
       id: "defense-service",
-      num: "07",
+      num: "09",
       category: "ugv",
       catLabel: { ko: "국방 · 특수 서비스 로봇", en: "Defense & Service" },
       period: "2022–2026",
@@ -439,7 +544,7 @@ window.ROMOMO_DATA = {
     },
     {
       id: "uav-mobility",
-      num: "08",
+      num: "10",
       category: "uav",
       catLabel: { ko: "무인항공기(UAV) · 지능 인지", en: "UAV & Perception" },
       period: "ONGOING",
@@ -645,42 +750,6 @@ window.ROMOMO_DATA = {
 
   news: [
     {
-      id: "news-2026-humanoid-sapiens",
-      date: "2026.12.31",
-      category: "activity",
-      catLabel: { ko: "연구", en: "Lab" },
-      image: "assets/images/humanoid-sapiens.jpg",
-      featured: false,
-      title: {
-        ko: "KRoC 2027 휴머노이드 자율주행 대회 대비 로보티즈 사피엔스(Sapiens) 플랫폼 도입",
-        en: "ROBOTIS Sapiens Humanoid Platform Acquired for KRoC 2027 Autonomous Driving"
-      },
-      summary: {
-        ko: "2027년 2월 한국로봇종합학술대회(KRoC) 휴머노이드 자율주행 부문 출전을 위해 로보티즈(ROBOTIS) 사피엔스 휴머노이드 플랫폼을 수령하고 연구실 내 자율주행 시스템 구축을 시작했습니다.",
-        en: "Received the ROBOTIS Sapiens humanoid platform and initiated autonomous navigation integration for the KRoC 2027 Humanoid Autonomous Driving division."
-      },
-      href: "https://www.instagram.com/romomo.lab/reel/DhmU667y1lR/",
-      linkLabel: { ko: "도입 기록 보기 (@romomo.lab)", en: "View Reel (@romomo.lab)" }
-    },
-    {
-      id: "news-2026-kroc-training",
-      date: "2026.12.30",
-      category: "activity",
-      catLabel: { ko: "연구", en: "Lab" },
-      image: "assets/images/romodog-snow-2.jpg",
-      featured: false,
-      title: {
-        ko: "2027 한국로봇종합학술대회(KRoC) 대비 4족보행 및 휴머노이드 자율주행 야외 실험",
-        en: "Outdoor Autonomous Navigation Trials for KRoC 2027 (Quadruped & Humanoid)"
-      },
-      summary: {
-        ko: "2027년 2월 개최되는 한국로봇종합학술대회(KRoC) 출전을 앞두고 4족보행 로봇 2대 운용 및 휴머노이드 자율주행을 위한 GPS 경로 추종·장애물 회피 야외 실험을 수행했습니다.",
-        en: "Conducted outdoor GPS path-tracking and obstacle avoidance experiments in preparation for dual-quadruped and humanoid entries at KRoC (Feb 2027)."
-      },
-      href: "https://www.instagram.com/romomo.lab/reel/Dhkz4Jlyy7N/",
-      linkLabel: { ko: "실험 영상 보기 (@romomo.lab)", en: "View Experiment Reel" }
-    },
-    {
       id: "news-2026-mrs",
       date: "2026.12.18",
       category: "award",
@@ -704,28 +773,6 @@ window.ROMOMO_DATA = {
       },
       href: "https://www.instagram.com/romomo.lab/p/DhHXazUkvmq/",
       linkLabel: { ko: "학회 발표 기록 (@romomo.lab)", en: "View Conference Record" }
-    },
-    {
-      id: "news-2026-romorace-comp",
-      date: "2026.12.18",
-      category: "activity",
-      catLabel: { ko: "행사", en: "Event" },
-      image: "assets/images/ev-10th-team.jpg",
-      featured: false,
-      gallery: [
-        "assets/images/ev-10th-team.jpg",
-        "assets/images/ev-10th-track.jpg"
-      ],
-      title: {
-        ko: "학부 연구 소모임 ROMO-Race 1/10 스케일 자율주행 자체 경진대회 개최",
-        en: "ROMO-Race Undergraduate 1/10-Scale Autonomous Driving Competition"
-      },
-      summary: {
-        ko: "학부 연구 소모임 ROMO-Race 소속 4개 팀(Vision 2팀, IR 2팀)이 한 학기 동안 차량 제작과 자율주행 소프트웨어 구현을 마치고 자체 주행 대회를 진행했습니다.",
-        en: "Four undergraduate teams (two vision-based and two IR-based) completed their semester-long 1/10-scale vehicle builds and autonomous driving competition."
-      },
-      href: "https://www.instagram.com/romomo.lab/reel/DhHWtoSyPLb/",
-      linkLabel: { ko: "대회 영상 보기", en: "View Competition Reel" }
     },
     {
       id: "news-2026-roborace-3",
@@ -771,24 +818,6 @@ window.ROMOMO_DATA = {
       linkLabel: { ko: "모집 요강 보기", en: "Admissions Guide" }
     },
     {
-      id: "news-2026-romob-motorshow",
-      date: "2026.06.26",
-      category: "exhibition",
-      catLabel: { ko: "전시", en: "Expo" },
-      image: "assets/images/romob-stage.jpg",
-      featured: false,
-      title: {
-        ko: "목적기반차량(PBV) ROMOB 킨텍스 서울모빌리티쇼 전시 및 캠퍼스 실도로 주행 평가",
-        en: "ROMOB PBV Exhibited at Seoul Motor Show (KINTEX) and Evaluated on Campus Roads"
-      },
-      summary: {
-        ko: "투명 LED 사이니지 ROMOB과 서빙용 ROMOB 플랫폼을 킨텍스 서울모빌리티쇼에 전시하고, 홍익대학교 아트앤디자인밸리에서 LiDAR·GPS 기반 실도로 자율주행 테스트를 수행했습니다.",
-        en: "Exhibited transparent LED and serving ROMOB prototypes at KINTEX and conducted LiDAR-GPS autonomous driving tests at Hongik Art & Design Valley."
-      },
-      href: "https://www.instagram.com/romomo.lab/reel/DaDeQVxSU3U/",
-      linkLabel: { ko: "전시 영상 보기", en: "View Exhibition Reel" }
-    },
-    {
       id: "news-2026-roborace",
       date: "2026.05.24",
       category: "award",
@@ -823,9 +852,9 @@ window.ROMOMO_DATA = {
       gallery: [
         "assets/images/ev-hirace-team.jpg",
         "assets/images/ev-10th-team.jpg",
+        "assets/images/ev-10th-track.jpg",
         "assets/images/ev-5th-cars.jpg",
-        "assets/images/ev-grid.jpg",
-        "assets/images/ev-opening.jpg"
+        "assets/images/ev-grid.jpg"
       ],
       title: {
         ko: "제5회 국제 대학생 EV 자율주행 경진대회(제주) 최우수상 및 1/10 부문 장려상 2팀 수상",
