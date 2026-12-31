@@ -25,7 +25,7 @@
           <a href="index.html">Home</a> <span>/</span> <strong data-ko="연구 및 플랫폼" data-en="Research & Platforms">연구 및 플랫폼</strong>
         </div>
         <h1 data-ko="Research & Platforms" data-en="Research & Platforms">Research & Platforms</h1>
-        <p data-ko="ROMOMO Lab의 6대 핵심 기술 로드맵과 자율주행 차량, 보행 로봇, 다중 AMR, 목적기반모빌리티(PBM), 국방 UGV 및 무인항공기(UAV) 연구 프로젝트를 통합 정리했습니다." data-en="Six-domain research roadmap and unified autonomous vehicle, legged robot, multi-AMR, PBM, defense UGV, and UAV research programs.">ROMOMO Lab의 6대 핵심 기술 로드맵과 자율주행 차량, 보행 로봇, 다중 AMR, 목적기반모빌리티(PBM), 국방 UGV 및 무인항공기(UAV) 연구 프로젝트를 통합 정리했습니다.</p>
+        <p data-ko="ROMOMO Lab의 6대 핵심 기술 로드맵과 실차 자율주행 승용차·셔틀, 스케일 레이싱 차량, 4족보행·휴머노이드, 배달·안심귀가 로봇, 다중 AMR, PBM·농업, 국방 UGV 및 UAV 연구를 통합 정리했습니다." data-en="Six-domain research roadmap and unified programs across full-size autonomous vehicles and shuttles, scale racing, legged robots, delivery/escort robots, multi-AMR, PBM, defense UGV, and UAVs.">ROMOMO Lab의 6대 핵심 기술 로드맵과 실차 자율주행 승용차·셔틀, 스케일 레이싱 차량, 4족보행·휴머노이드, 배달·안심귀가 로봇, 다중 AMR, PBM·농업, 국방 UGV 및 UAV 연구를 통합 정리했습니다.</p>
       </div>
     </section>
 
@@ -65,7 +65,7 @@
   <script>
     (function () {
       let activeCat = "all";
-      const expanded = new Set(["autonomous-racing", "legged-autonomy"]);
+      const expanded = new Set(["full-scale-av", "autonomous-racing"]);
       const activePhotoIdx = {};
 
       function renderResearchPage(lang) {
@@ -153,8 +153,8 @@
                         ${t(r.videoLabel)}
                       </button>
                     ` : ""}
-                    <a class="btn btn-sm btn-line" href="${r.externalLink.href}" target="_blank" rel="noreferrer">
-                      ${t(r.externalLink.label)} ↗
+                    <a class="btn btn-sm btn-line" href="${r.externalLink.href}" ${r.externalLink.href.startsWith("http") ? 'target="_blank" rel="noreferrer"' : ""}>
+                      ${t(r.externalLink.label)} ${r.externalLink.href.startsWith("http") ? "↗" : "→"}
                     </a>
                     <a class="btn btn-sm btn-line" href="${r.paperUrl}" target="_blank" rel="noreferrer">
                       ${lang === "ko" ? "대표 논문 원문 ↗" : "Representative Paper ↗"}

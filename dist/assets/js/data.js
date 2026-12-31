@@ -49,23 +49,77 @@ window.ROMOMO_DATA = {
     { domain: "Design / HRI", items: ["Robot & PBV Design", "HRI", "Robot UI / UX", "Signage & Service Mobility"] }
   ],
 
-  /* Unified Research Areas & Major Platforms (Replaces Redundant Research + Projects Split) */
+  /* Unified Research Areas & Major Platforms (Full-Scale AV/Shuttles -> Scale Racing -> Legged -> Delivery/UGV/PBM/Defense/UAV) */
   research: [
     {
-      id: "autonomous-racing",
+      id: "full-scale-av",
       num: "01",
       category: "vehicle",
-      catLabel: { ko: "자율주행 차량 · 레이싱", en: "Autonomous Vehicles" },
+      catLabel: { ko: "실차 자율주행 · 셔틀", en: "Full-Scale AV & Shuttles" },
+      period: "ONGOING",
+      image: "assets/images/sonata-lv3.jpg",
+      photos: [
+        { src: "assets/images/sonata-lv3.jpg", caption: { ko: "현대 쏘나타 기반 LV3 실차 자율주행 차량 (LiDAR · GNSS · Camera 통합)", en: "Hyundai Sonata LV3 Full-Size Autonomous Vehicle" } },
+        { src: "assets/images/shuttle-lv5.jpg", caption: { ko: "라스트마일 LV5 완전자율주행 셔틀 (WITH:US)", en: "Last-Mile Level 5 Full Autonomous Shuttle (WITH:US)" } },
+        { src: "assets/images/shuttle-lv5-field.jpg", caption: { ko: "LV5 완전자율주행 셔틀 실외 주행 평가", en: "Outdoor Field Testing of Level 5 Autonomous Shuttle" } },
+        { src: "assets/images/park-shuttle.jpg", caption: { ko: "공원·지정구역 8인승 자율주행 셔틀 (OEM 공동개발, 5000×2300×2500 mm)", en: "8-Passenger Autonomous Shuttle for Park & Designated Areas" } }
+      ],
+      title: { ko: "실차 자율주행 승용차 및 완전자율주행 셔틀 (Sonata LV3 · LV5 Shuttle)", en: "Full-Size Autonomous Sedan and Level 5 Shuttles (Sonata LV3 & LV5)" },
+      short: {
+        ko: "현대 쏘나타 기반 LV3 실차 자율주행 차량, 라스트마일 LV5 완전자율주행 셔틀 및 공원·지정구역 8인승 셔틀의 차대·전장 통합부터 도심·지정구역 자율주행 제어까지 연구합니다.",
+        en: "System integration and autonomous driving control for a Hyundai Sonata LV3 sedan, Level 5 last-mile shuttles, and an 8-passenger OEM-co-developed park autonomous shuttle."
+      },
+      goals: {
+        ko: [
+          "실차 승용차(쏘나타 LV3) 및 8인승 대형 전동 셔틀(2,000 kg)의 VCU·조향·제동 액추에이터 및 다중 센서 통합 구축",
+          "도심지·공원·지정구역 운행 환경에서의 정밀 측위, V2X·신호 인지 및 안정적 경로 추종 제어 검증"
+        ],
+        en: [
+          "Integrate VCU, steering/braking actuation, and multi-sensor suites on full-size passenger cars and 2,000 kg shuttles.",
+          "Validate localization, traffic signal perception, and path-tracking control across urban and designated-area routes."
+        ]
+      },
+      tech: {
+        ko: [
+          "쏘나타 LV3: VLP-16/32 LiDAR, Dual Camera, RTK-GNSS/INS(PwrPak7D-E2), WAVE V2X 및 자체 UMS 제어 보드 통합",
+          "공원·지정구역 자율주행 셔틀: 5,000×2,300×2,500 mm, 8인승, 30 kWh 리튬배터리, 9.5 kW AC 구동 차대 직접 제작",
+          "라스트마일 LV5 자율주행 셔틀(국산·미국 플랫폼 보유) 기반 고정밀 지도 정합 및 승객 주행 안정성 평가"
+        ],
+        en: [
+          "Sonata LV3: VLP-16/32 LiDAR, dual cameras, PwrPak7D-E2 GNSS/INS, WAVE V2X, and custom UMS control boards",
+          "Park Autonomous Shuttle: 5,000×2,300×2,500 mm, 8-passenger, 30 kWh battery, 9.5 kW AC electric chassis",
+          "Level 5 autonomous shuttles (domestic & US platforms) for HD-map alignment and passenger ride-quality testing"
+        ]
+      },
+      outcomes: {
+        ko: [
+          "실차 쏘나타 LV3, LV5 자율주행 셔틀(국산·미국) 및 8인승 공원용 셔틀 실외 주행 실증 완료",
+          "제어로봇시스템학회 논문지 (SCOPUS) LiDAR-정밀도로지도 병합·신호인지·딜레마 존 속도 제어 다수 게재"
+        ],
+        en: [
+          "Completed outdoor autonomous driving validation across Sonata LV3, LV5 shuttles, and 8-passenger park shuttle",
+          "Multiple Journal of ICROS (SCOPUS) papers on LiDAR-HD map fusion, signal perception, and dilemma-zone control"
+        ]
+      },
+      tags: ["Sonata LV3", "LV5 Shuttle", "8-Passenger EV", "V2X & HD Map"],
+      externalLink: { label: { ko: "홍익 SMRC 실외 테스트 필드", en: "Hongik SMRC Proving Ground" }, href: "about.html#facilities" },
+      paperUrl: "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11266665"
+    },
+    {
+      id: "autonomous-racing",
+      num: "02",
+      category: "vehicle",
+      catLabel: { ko: "자율주행 레이싱 플랫폼", en: "Autonomous Racing" },
       period: "ONGOING",
       image: "assets/images/ev-hirace-team.jpg",
       photos: [
         { src: "assets/images/ev-hirace-team.jpg", caption: { ko: "제5회 국제 대학생 EV 자율주행 경진대회 홍익대 Hi-Race (1/2 스케일)", en: "Hongik Hi-Race 1/2-Scale Team at 5th Autonomous EV Competition" } },
+        { src: "assets/images/kros-racer.jpg", caption: { ko: "자체 제작 KROS 자율주행 로봇 레이싱 플랫폼", en: "In-House KROS Autonomous Robot Racing Platform" } },
         { src: "assets/images/roborace-car-drive.jpg", caption: { ko: "2026 자율주행 로봇레이스 ROMOMO #82 야외 주행", en: "ROMOMO #82 Autonomous Racing Vehicle on Track" } },
         { src: "assets/images/roborace-two-cars.jpg", caption: { ko: "자체 제작 1/2 스케일 자율주행 차량 #82 · #11", en: "In-House 1/2-Scale Autonomous Vehicles #82 and #11" } },
-        { src: "assets/images/ev-5th-cars.jpg", caption: { ko: "1/5 스케일 자율주행 차량 (LiDAR · 모니터 통합)", en: "1/5-Scale Autonomous Vehicles with LiDAR" } },
         { src: "assets/images/ev-10th-track.jpg", caption: { ko: "1/10 스케일 실내 자율주행 경진대회 트랙", en: "1/10-Scale Indoor Autonomous Racing Track" } }
       ],
-      title: { ko: "자율주행 차량 및 스케일 레이싱 플랫폼 (ROMO RACING)", en: "Autonomous Vehicles and Scale Racing Platforms (ROMO RACING)" },
+      title: { ko: "자율주행 스케일 레이싱 플랫폼 (ROMO RACING · 1/2 · 1/5 · 1/10)", en: "Autonomous Scale Racing Platforms (ROMO RACING · 1/2, 1/5 & 1/10)" },
       short: {
         ko: "자체 3D CAD 기반 1/2·1/5·1/10 스케일 전기 자율주행 차량의 차대·조향 기구 제작부터 다중 GNSS·LiDAR 측위, 고속 경로 추종 및 장애물 회피 제어를 연구합니다.",
         en: "In-house 3D CAD design, fabrication, multi-GNSS/LiDAR localization, path tracking, and obstacle avoidance across 1/2, 1/5, and 1/10 scale electric autonomous vehicles."
@@ -110,15 +164,15 @@ window.ROMOMO_DATA = {
     },
     {
       id: "legged-autonomy",
-      num: "02",
+      num: "03",
       category: "legged",
       catLabel: { ko: "4족보행 · 휴머노이드", en: "Legged & Humanoid" },
       period: "2026–2027",
       image: "assets/images/romodog-snow.jpg",
       photos: [
         { src: "assets/images/romodog-snow.jpg", caption: { ko: "ROMODOG 비정형 적설 환경 자율주행 (KRoC 2026)", en: "ROMODOG Navigating Unstructured Snow Course (KRoC 2026)" } },
+        { src: "assets/images/humanoid-sapiens.jpg", caption: { ko: "KRoC 2027 대비 로보티즈 사피엔스(Sapiens) 휴머노이드 플랫폼 도입", en: "ROBOTIS Sapiens Humanoid Platform for KRoC 2027" } },
         { src: "assets/images/romodog-snow-2.jpg", caption: { ko: "적설·빙판 험지 극복 주행 실험", en: "Off-Road Snow and Ice Traversal Test" } },
-        { src: "assets/images/romodog-field-team.jpg", caption: { ko: "야외 적설 코스 자율주행 실증 모니터링", en: "Outdoor Course Autonomy Field Monitoring" } },
         { src: "assets/images/kroc-award.jpg", caption: { ko: "제21회 KRoC 2026 사족보행 자율주행 부문 대상 시상", en: "KRoC 2026 Quadruped Autonomous Division Grand Prize" } },
         { src: "assets/images/kroc-team.jpg", caption: { ko: "KRoC 2026 ROMODOG 출전 팀 단체 기념사진", en: "Team ROMODOG at KRoC 2026" } }
       ],
@@ -166,8 +220,62 @@ window.ROMOMO_DATA = {
       paperUrl: "https://doi.org/10.7746/jkros.2026.21.3.379"
     },
     {
+      id: "delivery-escort",
+      num: "04",
+      category: "ugv",
+      catLabel: { ko: "배달 · 안심귀가 로봇", en: "Delivery & Escort Robots" },
+      period: "2022–2026",
+      image: "assets/images/delivery-slam.jpg",
+      photos: [
+        { src: "assets/images/delivery-slam.jpg", caption: { ko: "홍익대 SLAM 기반 실외 완전자율주행 배달 로봇 (250 kg, 3 kW AC)", en: "SLAM-Based Full Autonomous Outdoor Delivery Robot (250 kg)" } },
+        { src: "assets/images/escort-robot.jpg", caption: { ko: "자율주행 안심귀가·에스코트 로봇 실물 프로토타입 제작", en: "Autonomous Escort Robot Hardware Prototype" } },
+        { src: "assets/images/escort-concept.jpg", caption: { ko: "사용자 음성·시각 인터랙션(HRI) 기반 안심귀가 로봇 디자인", en: "HRI and Audio Interaction Design for Escort Robot" } },
+        { src: "assets/images/romo-b-cad.jpg", caption: { ko: "4WS/4WD 공용 자율주행 플랫폼 ROMO-B 베이스 모듈", en: "ROMO-B 4WS/4WD Modular Autonomous Base Platform" } }
+      ],
+      title: { ko: "라스트마일 SLAM 자율주행 배달 및 안심귀가 로봇", en: "Last-Mile SLAM Delivery and Autonomous Escort Robots" },
+      short: {
+        ko: "보행자 도로·캠퍼스·단지 내 환경에서 LiDAR SLAM과 GNSS를 융합해 자율 주행하는 고하중 실외 배달 로봇(적재 200 kg)과 사용자 동행형 안심귀가 로봇을 개발합니다.",
+        en: "Heavy-payload outdoor SLAM delivery robots (200 kg payload) and human-interactive autonomous escort robots operating across campus and pedestrian environments."
+      },
+      goals: {
+        ko: [
+          "도심 보행로·건물 진입로 등 GPS 음영 구간이 혼재된 실내·외 환경에서 안정적인 SLAM 자율주행 구현",
+          "보행자 안전을 고려한 야간 조명·음성 안내·HRI 인터랙션 기반 안심귀가·생활 서비스 로봇 실증"
+        ],
+        en: [
+          "Achieve seamless indoor-outdoor SLAM navigation across GPS-denied pedestrian corridors and campus walkways.",
+          "Validate human-robot interaction, lighting, and audio guidance for night-time escort and service robots."
+        ]
+      },
+      tech: {
+        ko: [
+          "실외 배달 로봇: 1,320×660×1,100 mm, 자중 250 kg(적재 200 kg), 3 kW AC 유도모터, 48V 150 Ah 배터리",
+          "GPS-SLAM 비교·융합 측위 알고리즘 및 좁은 통로·보행자 회피 실시간 경로 추종 제어",
+          "안심귀가·횡단 보조 로봇: 3D 프린팅 외장 프로토타이핑 및 오디오·시각 피드백 HRI 통합"
+        ],
+        en: [
+          "Outdoor Delivery Robot: 1,320×660×1,100 mm, 250 kg weight (200 kg payload), 3 kW AC drive, 48V 150 Ah pack",
+          "GPS-SLAM hybrid localization and narrow-corridor obstacle avoidance control",
+          "Escort & crossing-assist robots with 3D-printed enclosures and audio-visual HRI modules"
+        ]
+      },
+      outcomes: {
+        ko: [
+          "홍익대학교 캠퍼스 및 단지 내 실외 SLAM 배달 로봇 주행 실증 및 안심귀가 로봇 프로토타입 제작 완료",
+          "전자공학회논문지 59(12) (2022.12, KCI) 및 한국자동차공학회·한국HCI학회 논문 다수 발표"
+        ],
+        en: [
+          "Completed outdoor SLAM delivery robot trials on campus and built full-scale escort robot prototypes",
+          "Published in IEIE Journal 59(12) (2022) and KSAE / HCI Korea conferences"
+        ]
+      },
+      tags: ["SLAM Delivery", "200kg Payload", "Escort Robot", "Campus HRI"],
+      externalLink: { label: { ko: "관련 논문 보기 (DBpia)", en: "View Paper (DBpia)" }, href: "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11179178" },
+      paperUrl: "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11179178"
+    },
+    {
       id: "unstructured-amr",
-      num: "03",
+      num: "05",
       category: "ugv",
       catLabel: { ko: "비정형 UGV · 다중 AMR", en: "UGV & Multi-AMR" },
       period: "ONGOING",
@@ -222,16 +330,17 @@ window.ROMOMO_DATA = {
     },
     {
       id: "pbr-design",
-      num: "04",
+      num: "06",
       category: "pbm",
       catLabel: { ko: "PBM · 농업 · 디자인", en: "PBM, Agri & Design" },
       period: "2024–2026",
       image: "assets/images/rofarm-booth.jpg",
       photos: [
         { src: "assets/images/rofarm-booth.jpg", caption: { ko: "서울디자인페스티벌 ROFARM 전시 부스 (홍익대 × 민트로봇)", en: "ROFARM Exhibition Booth at Seoul Design Festival" } },
-        { src: "assets/images/rofarm-field.jpg", caption: { ko: "농업 작업 보조용 모듈형 로봇 ROFARM 설계", en: "ROFARM Modular Agricultural Robot Platform" } },
+        { src: "assets/images/agri-control.jpg", caption: { ko: "과수원·밭 농업용 자율주행 방제 로봇 실외 실증", en: "Autonomous Agricultural Spraying and Control Robot Field Test" } },
+        { src: "assets/images/agri-greenhouse.jpg", caption: { ko: "스마트팜·시설원예 자율주행 농업 로봇 플랫폼", en: "Smart-Farm Autonomous Greenhouse Robot Platform" } },
         { src: "assets/images/romob-stage.jpg", caption: { ko: "투명 LED 사이니지 로봇 ROMOB 무대 시연", en: "ROMOB Transparent LED Signage Robot Showcase" } },
-        { src: "assets/images/romob-exhibit.jpg", caption: { ko: "홍익 패션위크 협업 이동형 스테이지·사이니지 로봇", en: "Mobile Stage and Signage Robot at Hongik Fashion Week" } }
+        { src: "assets/images/romo-b-cad.jpg", caption: { ko: "4륜 독립조향 공용 베이스 ROMO-B (756×596.6×342 mm)", en: "ROMO-B 4WS Modular Chassis Platform" } }
       ],
       title: { ko: "목적기반모빌리티(PBM) 및 인간 중심 디자인 (ROFARM · ROMOB)", en: "Purpose-Based Mobility and Human-Centered Design (ROFARM & ROMOB)" },
       short: {
@@ -276,7 +385,7 @@ window.ROMOMO_DATA = {
     },
     {
       id: "defense-service",
-      num: "05",
+      num: "07",
       category: "ugv",
       catLabel: { ko: "국방 · 특수 서비스 로봇", en: "Defense & Service" },
       period: "2022–2026",
@@ -330,7 +439,7 @@ window.ROMOMO_DATA = {
     },
     {
       id: "uav-mobility",
-      num: "06",
+      num: "08",
       category: "uav",
       catLabel: { ko: "무인항공기(UAV) · 지능 인지", en: "UAV & Perception" },
       period: "ONGOING",
@@ -388,7 +497,7 @@ window.ROMOMO_DATA = {
       nameKo: "문희창",
       nameEn: "Heechang Moon",
       photo: "assets/images/prof-moon.jpg",
-      role: { ko: "지도교수 · 부교수 (Associate Professor)", en: "Associate Professor · Principal Investigator" },
+      role: { ko: "지도교수 (Professor · Principal Investigator)", en: "Professor · Principal Investigator" },
       dept: {
         ko: "홍익대학교 기계시스템디자인공학과\n일반대학원 자율주행 지능로봇 전공 · 국제디자인전문대학원(IDAS)",
         en: "Dept. of Mechanical and System Design Engineering\nAutonomous Vehicle and Intelligent Robotics · IDAS, Hongik University"
@@ -412,7 +521,7 @@ window.ROMOMO_DATA = {
           "2010–2011 University of Florida, Dept. of Mechanical & Aerospace Engineering, Researcher"
         ],
         en: [
-          "2017–Present Associate Professor, Hongik University (Director, ROMOMO Lab)",
+          "2017–Present Professor, Hongik University (Director, ROMOMO Lab)",
           "2011–2021 CTO / CEO, Unmanned Solution",
           "2010–2011 Researcher, Mechanical & Aerospace Engineering, University of Florida"
         ]
@@ -821,12 +930,12 @@ window.ROMOMO_DATA = {
       desc: { ko: "경기도 화성시 기안동 홍익대학교 4차산업혁명캠퍼스 내 10,000 m² 규모 실외 포장·비포장 주행 시험장", en: "Over 10,000 m² of paved and off-road outdoor proving ground at Hongik University Hwaseong Campus." }
     },
     {
-      image: "assets/images/amr-multi.jpg",
+      image: "assets/images/shuttle-lv5-field.jpg",
       name: { ko: "12종 이상 자율주행 플랫폼 보유", en: "12+ Owned Autonomous Platforms" },
-      desc: { ko: "LV3 자율주행차, LV5 자율주행셔틀(국산·미국), 4족보행·휴머노이드, ERP-42, 국방 UGV, 다중 AMR, 농업·궤도 로봇 등", en: "LV3 car, LV5 shuttles, quadruped and humanoid robots, ERP-42, defense UGV, multi-AMR, and agricultural/tracked robots." }
+      desc: { ko: "LV3 자율주행차(쏘나타), LV5 자율주행셔틀(국산·미국), 4족보행·휴머노이드, ERP-42, 국방 UGV, 배달·농업 로봇 등", en: "LV3 car (Sonata), LV5 shuttles, quadruped and humanoid robots, ERP-42, defense UGV, delivery and agricultural robots." }
     },
     {
-      image: "assets/images/ugv-chassis.jpg",
+      image: "assets/images/kros-racer.jpg",
       name: { ko: "서울 연구실 · RMM 파주 팩토리 · Mobile Lab", en: "Seoul Lab, Paju Factory & Mobile Lab" },
       desc: { ko: "서울캠퍼스 연구실·프로토타이핑 랩, 대형 차대 제작용 파주 팩토리 및 현장 운송·관제용 Mobile Lab 운영", en: "Seoul campus research/prototyping labs, Paju chassis fabrication workshop, and an instrumented Mobile Lab." }
     }

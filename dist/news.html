@@ -12,8 +12,8 @@
   <link rel="canonical" href="https://romomolab.com/news.html">
   <link rel="icon" type="image/png" href="assets/images/favicon.png">
   <title>News | ROMOMO Lab</title>
-  <link rel="stylesheet" href="assets/css/layout.css">
-  <link rel="stylesheet" href="assets/css/subpage.css">
+  <link rel="stylesheet" href="assets/css/layout.css?v=2">
+  <link rel="stylesheet" href="assets/css/subpage.css?v=2">
 </head>
 <body data-page="news">
   <div id="siteHeaderMount"></div>
@@ -25,11 +25,11 @@
           <a href="index.html">Home</a> <span>/</span> <strong data-ko="소식" data-en="News">소식</strong>
         </div>
         <h1 data-ko="News" data-en="News">News</h1>
-        <p data-ko="학술대회 발표·수상, 대회 주행 영상, 연구실 현장 포토 아카이브, 대학원 모집 공고 및 공식 인스타그램(@romomo.lab) 소식을 게재합니다." data-en="Conference awards, competition videos, event photo archive, graduate admissions notices, and updates from @romomo.lab.">학술대회 발표·수상, 대회 주행 영상, 연구실 현장 포토 아카이브, 대학원 모집 공고 및 공식 인스타그램(@romomo.lab) 소식을 게재합니다.</p>
+        <p data-ko="학술대회 발표·수상, 연구실 소식 게시판, 현장 포토 갤러리, 공식 유튜브 주행 영상 및 인스타그램(@romomo.lab) 소식을 한눈에 정리했습니다." data-en="Conference awards, lab notice board, event photo gallery, YouTube competition videos, and @romomo.lab updates.">학술대회 발표·수상, 연구실 소식 게시판, 현장 포토 갤러리, 공식 유튜브 주행 영상 및 인스타그램(@romomo.lab) 소식을 한눈에 정리했습니다.</p>
       </div>
     </section>
 
-    <!-- 1. Featured Highlights -->
+    <!-- 1단: Featured Highlights (Full-Width Top Row) -->
     <section class="sub-section" id="gallery">
       <div class="container">
         <div class="sec-head">
@@ -37,80 +37,86 @@
             <span class="sec-eyebrow">HIGHLIGHTS</span>
             <h2 class="sec-title" data-ko="주요 소식" data-en="Featured News">주요 소식</h2>
           </div>
-          <a class="btn btn-sm btn-line" href="https://www.instagram.com/romomo.lab/" target="_blank" rel="noreferrer">
-            Instagram @romomo.lab ↗
-          </a>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="btn btn-sm btn-line" href="#videos" data-ko="대회 영상 보기 ↓" data-en="Videos ↓">대회 영상 보기 ↓</a>
+            <a class="btn btn-sm btn-line" href="#instagram" data-ko="@romomo.lab ↓" data-en="@romomo.lab ↓">@romomo.lab ↓</a>
+          </div>
         </div>
         <div class="news-feature-grid" id="newsFeatureGrid"></div>
       </div>
     </section>
 
-    <!-- 2. Dedicated Event Photo Archive with In-Page Lightbox -->
-    <section class="sub-section alt" id="photo-archive">
+    <!-- 2단: Left Notice Board + Right Event Photo Gallery -->
+    <section class="sub-section alt" id="board-gallery-split">
       <div class="container">
-        <div class="sec-head">
-          <div>
-            <span class="sec-eyebrow">PHOTO ARCHIVE</span>
-            <h2 class="sec-title" data-ko="현장 활동 포토 갤러리" data-en="Event Photo Gallery">현장 활동 포토 갤러리</h2>
-            <p class="sec-desc" data-ko="행사별로 필터링하고 사진을 클릭하면 화면 안에서 크게 확대해 좌우로 넘겨볼 수 있습니다." data-en="Filter by event and click any photograph to inspect it in the full-screen lightbox viewer.">행사별로 필터링하고 사진을 클릭하면 화면 안에서 크게 확대해 좌우로 넘겨볼 수 있습니다.</p>
-          </div>
-          <div class="pub-filter-group" id="photoGroupFilters"></div>
-        </div>
-        <div class="photo-archive-grid" id="photoArchiveGrid"></div>
-      </div>
-    </section>
-
-    <!-- 2.5. Competition & Driving Videos (Official YouTube Channel) -->
-    <section class="sub-section" id="videos">
-      <div class="container">
-        <div class="sec-head">
-          <div>
-            <span class="sec-eyebrow">YOUTUBE ARCHIVE</span>
-            <h2 class="sec-title" data-ko="대회 및 주행 영상" data-en="Competition and Driving Videos">대회 및 주행 영상</h2>
-            <p class="sec-desc" data-ko="공식 유튜브 채널(홍익대 문교수)에 게시된 자율주행 로봇레이스, 국제 EV 경진대회 및 KRoC 주행 영상입니다." data-en="Competition runs, course guides, and field tests from our official YouTube channel.">공식 유튜브 채널(홍익대 문교수)에 게시된 자율주행 로봇레이스, 국제 EV 경진대회 및 KRoC 주행 영상입니다.</p>
-          </div>
-          <a class="btn btn-sm btn-line" href="https://youtube.com/channel/UCPRUgvnKxGhSW3E5QBlI3Iw" target="_blank" rel="noreferrer" data-ko="YouTube 채널 바로가기 ↗" data-en="Visit YouTube Channel ↗">YouTube 채널 바로가기 ↗</a>
-        </div>
-        <div class="video-strip-grid is-3col" id="newsVideoGrid"></div>
-      </div>
-    </section>
-
-    <!-- 3. Unified News & Instagram Notice Board -->
-    <section class="sub-section alt" id="board">
-      <div class="container">
-        <div class="sec-head">
-          <div>
-            <span class="sec-eyebrow">ARCHIVE</span>
-            <h2 class="sec-title" data-ko="전체 소식 게시판" data-en="All Updates">전체 소식 게시판</h2>
-          </div>
-          <div class="pub-filter-group" id="newsCatFilters">
-            <button type="button" class="filter-pill is-active" data-cat="all" data-ko="전체" data-en="All">전체</button>
-            <button type="button" class="filter-pill" data-cat="award" data-ko="수상·전시" data-en="Awards">수상·전시</button>
-            <button type="button" class="filter-pill" data-cat="activity" data-ko="연구·행사" data-en="Lab & Events">연구·행사</button>
-            <button type="button" class="filter-pill" data-cat="recruit" data-ko="모집" data-en="Recruiting">모집</button>
-            <button type="button" class="filter-pill" data-cat="instagram">Instagram</button>
-          </div>
-        </div>
-
-        <div class="pub-table" id="newsBoardList"></div>
-      </div>
-    </section>
-
-    <!-- 4. Synced Instagram @romomo.lab Feed -->
-    <section class="sub-section" id="instagram">
-      <div class="container">
-        <div class="insta-head-bar">
-          <div class="insta-profile-chip">
-            <div class="insta-avatar" aria-hidden="true">R</div>
-            <div>
-              <strong style="display:block;font-size:17px;color:var(--ink);">@romomo.lab</strong>
-              <span id="instaMetaNote" style="font-size:13px;color:var(--muted);"></span>
+        <div class="news-split-grid">
+          <!-- Left Column: Unified Notice Board -->
+          <div class="news-split-col" id="board">
+            <div class="split-col-head">
+              <div>
+                <span class="sec-eyebrow">ARCHIVE</span>
+                <h2 class="sec-title" style="font-size:23px;" data-ko="전체 소식 게시판" data-en="All Updates">전체 소식 게시판</h2>
+              </div>
             </div>
+            <div class="pub-filter-group split-filter-bar" id="newsCatFilters">
+              <button type="button" class="filter-pill is-active" data-cat="all" data-ko="전체" data-en="All">전체</button>
+              <button type="button" class="filter-pill" data-cat="award" data-ko="수상·전시" data-en="Awards">수상·전시</button>
+              <button type="button" class="filter-pill" data-cat="activity" data-ko="연구·행사" data-en="Lab & Events">연구·행사</button>
+              <button type="button" class="filter-pill" data-cat="recruit" data-ko="모집" data-en="Recruiting">모집</button>
+              <button type="button" class="filter-pill" data-cat="instagram">Instagram</button>
+            </div>
+            <div class="pub-table" id="newsBoardList"></div>
           </div>
-          <a class="btn btn-sm btn-dark" href="https://www.instagram.com/romomo.lab/" target="_blank" rel="noreferrer" data-ko="인스타그램 방문하기 ↗" data-en="Visit Instagram ↗">인스타그램 방문하기 ↗</a>
+
+          <!-- Right Column: Event Photo Gallery -->
+          <div class="news-split-col" id="photo-archive">
+            <div class="split-col-head">
+              <div>
+                <span class="sec-eyebrow">PHOTO GALLERY</span>
+                <h2 class="sec-title" style="font-size:23px;" data-ko="현장 활동 포토 갤러리" data-en="Event Photo Gallery">현장 활동 포토 갤러리</h2>
+              </div>
+            </div>
+            <div class="pub-filter-group split-filter-bar" id="photoGroupFilters"></div>
+            <div class="photo-archive-grid is-split-2col" id="photoArchiveGrid"></div>
+            <div id="photoArchiveMoreWrap" style="margin-top:14px;text-align:center;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 하단 1단: Full-Width Media Showcase (YouTube Videos + Instagram Feed) -->
+    <section class="sub-section" id="media-showcase">
+      <div class="container">
+        <!-- YouTube Competition & Driving Videos -->
+        <div id="videos">
+          <div class="sec-head">
+            <div>
+              <span class="sec-eyebrow">YOUTUBE ARCHIVE</span>
+              <h2 class="sec-title" data-ko="대회 및 주행 영상" data-en="Competition and Driving Videos">대회 및 주행 영상</h2>
+              <p class="sec-desc" data-ko="공식 유튜브 채널(홍익대 문교수)에 게시된 자율주행 로봇레이스, 국제 EV 경진대회 및 KRoC 실전 주행 영상입니다." data-en="Competition runs and field tests from our official YouTube channel.">공식 유튜브 채널(홍익대 문교수)에 게시된 자율주행 로봇레이스, 국제 EV 경진대회 및 KRoC 실전 주행 영상입니다.</p>
+            </div>
+            <a class="btn btn-sm btn-line" href="https://youtube.com/channel/UCPRUgvnKxGhSW3E5QBlI3Iw" target="_blank" rel="noreferrer" data-ko="YouTube 채널 바로가기 ↗" data-en="Visit YouTube Channel ↗">YouTube 채널 바로가기 ↗</a>
+          </div>
+          <div class="video-strip-grid is-3col" id="newsVideoGrid"></div>
         </div>
 
-        <div class="insta-grid" id="instaFeedGrid"></div>
+        <hr class="media-zone-divider">
+
+        <!-- Synced Instagram @romomo.lab Feed -->
+        <div id="instagram">
+          <div class="insta-head-bar">
+            <div class="insta-profile-chip">
+              <div class="insta-avatar" aria-hidden="true">R</div>
+              <div>
+                <strong style="display:block;font-size:17px;color:var(--ink);">@romomo.lab</strong>
+                <span id="instaMetaNote" style="font-size:13px;color:var(--muted);"></span>
+              </div>
+            </div>
+            <a class="btn btn-sm btn-dark" href="https://www.instagram.com/romomo.lab/" target="_blank" rel="noreferrer" data-ko="인스타그램 방문하기 ↗" data-en="Visit Instagram ↗">인스타그램 방문하기 ↗</a>
+          </div>
+
+          <div class="insta-grid" id="instaFeedGrid"></div>
+        </div>
       </div>
     </section>
   </main>
@@ -123,6 +129,7 @@
     (function () {
       let activeCat = "all";
       let activePhotoGroup = "all";
+      let showAllPhotos = false;
       const openIds = new Set();
       let instaFeed = {
         account: "romomo.lab",
@@ -148,7 +155,7 @@
         const D = window.ROMOMO_DATA;
         const t = (v) => window.ROMOMO.t(v, lang);
 
-        // 1. Featured Highlights
+        // 1단: Featured Highlights
         const featured = D.news.filter(n => n.featured);
         document.getElementById("newsFeatureGrid").innerHTML = featured.map(n => `
           <article class="news-feature-card">
@@ -171,69 +178,7 @@
           </article>
         `).join("");
 
-        // 2. Event Photo Archive with Lightbox
-        const photoGroups = [
-          { key: "all", label: lang === "ko" ? `전체 (${D.photoArchive.length})` : `All (${D.photoArchive.length})` },
-          { key: "kroc", label: "KRoC 2026" },
-          { key: "roborace", label: lang === "ko" ? "로봇레이스 2·3차" : "Robot Race" },
-          { key: "ev", label: lang === "ko" ? "EV 경진대회" : "EV Comp." },
-          { key: "mrs", label: lang === "ko" ? "국방로봇학회" : "MRS Conf." },
-          { key: "exhibit", label: lang === "ko" ? "전시" : "Exhibitions" }
-        ];
-
-        const pFilterEl = document.getElementById("photoGroupFilters");
-        pFilterEl.innerHTML = photoGroups.map(g => `
-          <button type="button" class="filter-pill ${activePhotoGroup === g.key ? "is-active" : ""}" data-pg="${g.key}">${g.label}</button>
-        `).join("");
-        pFilterEl.querySelectorAll(".filter-pill").forEach(btn => {
-          btn.addEventListener("click", () => {
-            activePhotoGroup = btn.dataset.pg;
-            renderNewsPage(window.ROMOMO.getLang());
-          });
-        });
-
-        const visiblePhotos = D.photoArchive.filter(p => activePhotoGroup === "all" || p.group === activePhotoGroup);
-        const archiveLbItems = visiblePhotos.map(p => ({ src: p.src, caption: `${p.date} · ${t(p.title)}` }));
-
-        document.getElementById("photoArchiveGrid").innerHTML = visiblePhotos.map((p, i) => `
-          <button type="button" class="archive-photo-tile js-archive-open" data-idx="${i}">
-            <div class="archive-photo-box">
-              <img src="${p.src}" alt="${t(p.title)}" loading="lazy">
-            </div>
-            <div class="archive-photo-meta">
-              <span>${p.date}</span>
-              <strong>${t(p.title)}</strong>
-            </div>
-          </button>
-        `).join("");
-
-        document.querySelectorAll(".js-archive-open").forEach(btn => {
-          btn.addEventListener("click", () => window.ROMOMO.openLightbox(archiveLbItems, Number(btn.dataset.idx)));
-        });
-
-        // 2.5. Competition & Driving Videos Grid
-        const vids = D.videos || [];
-        const vidGrid = document.getElementById("newsVideoGrid");
-        if (vidGrid && vids.length) {
-          vidGrid.innerHTML = vids.map(v => `
-            <button type="button" class="video-card js-news-video" data-vid="${v.id}" data-title="${t(v.title).replace(/"/g, "&quot;")}">
-              <div class="video-thumb">
-                <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="${t(v.title)}" loading="lazy">
-                <span class="video-play-btn" aria-hidden="true">▶</span>
-                <span class="video-tag-pill">${t(v.tag)}</span>
-              </div>
-              <div class="video-meta">
-                <span>${v.date}</span>
-                <strong>${t(v.title)}</strong>
-              </div>
-            </button>
-          `).join("");
-          vidGrid.querySelectorAll(".js-news-video").forEach(btn => {
-            btn.addEventListener("click", () => window.ROMOMO.openVideoModal(btn.dataset.vid, btn.dataset.title));
-          });
-        }
-
-        // 3. Unified Board (Manual News + Synced Instagram Posts)
+        // 2단 좌측: Unified Board (Manual News + Synced Instagram Posts)
         const posts = instaFeed.posts || [];
         const instaAsNews = posts.map(p => ({
           id: p.id,
@@ -261,7 +206,7 @@
             <article class="news-board-row ${isOpen ? "is-open" : ""}" id="${n.id}">
               <button type="button" class="news-board-trigger js-news-toggle" data-id="${n.id}" aria-expanded="${isOpen}">
                 <span class="badge-cat" data-tone="${n.category}">${t(n.catLabel)}</span>
-                <strong style="font-size:14.5px;font-weight:600;color:var(--ink);">${t(n.title)}</strong>
+                <strong style="font-size:14px;font-weight:600;color:var(--ink);line-height:1.45;">${t(n.title)}</strong>
                 <span class="board-row-date">${n.date}</span>
                 <span class="chevron" style="color:var(--muted);font-weight:700;">${isOpen ? "−" : "+"}</span>
               </button>
@@ -302,7 +247,87 @@
           });
         });
 
-        // 4. Instagram Feed Grid (@romomo.lab)
+        // 2단 우측: Event Photo Archive with Lightbox
+        const photoGroups = [
+          { key: "all", label: lang === "ko" ? `전체 (${D.photoArchive.length})` : `All (${D.photoArchive.length})` },
+          { key: "kroc", label: "KRoC" },
+          { key: "roborace", label: lang === "ko" ? "로봇레이스" : "Robot Race" },
+          { key: "ev", label: lang === "ko" ? "EV 대회" : "EV Comp." },
+          { key: "mrs", label: lang === "ko" ? "국방로봇학회" : "MRS" },
+          { key: "exhibit", label: lang === "ko" ? "전시" : "Expo" }
+        ];
+
+        const pFilterEl = document.getElementById("photoGroupFilters");
+        pFilterEl.innerHTML = photoGroups.map(g => `
+          <button type="button" class="filter-pill ${activePhotoGroup === g.key ? "is-active" : ""}" data-pg="${g.key}">${g.label}</button>
+        `).join("");
+        pFilterEl.querySelectorAll(".filter-pill").forEach(btn => {
+          btn.addEventListener("click", () => {
+            activePhotoGroup = btn.dataset.pg;
+            showAllPhotos = false;
+            renderNewsPage(window.ROMOMO.getLang());
+          });
+        });
+
+        const matchingPhotos = D.photoArchive.filter(p => activePhotoGroup === "all" || p.group === activePhotoGroup);
+        const visiblePhotos = (activePhotoGroup === "all" && !showAllPhotos) ? matchingPhotos.slice(0, 8) : matchingPhotos;
+        const fullLbItems = matchingPhotos.map(p => ({ src: p.src, caption: `${p.date} · ${t(p.title)}` }));
+
+        document.getElementById("photoArchiveGrid").innerHTML = visiblePhotos.map((p, i) => `
+          <button type="button" class="archive-photo-tile js-archive-open" data-idx="${i}">
+            <div class="archive-photo-box">
+              <img src="${p.src}" alt="${t(p.title)}" loading="lazy">
+            </div>
+            <div class="archive-photo-meta">
+              <span>${p.date}</span>
+              <strong>${t(p.title)}</strong>
+            </div>
+          </button>
+        `).join("");
+
+        document.querySelectorAll(".js-archive-open").forEach(btn => {
+          btn.addEventListener("click", () => window.ROMOMO.openLightbox(fullLbItems, Number(btn.dataset.idx)));
+        });
+
+        const moreWrap = document.getElementById("photoArchiveMoreWrap");
+        if (activePhotoGroup === "all" && matchingPhotos.length > 8) {
+          moreWrap.innerHTML = `
+            <button type="button" class="btn btn-sm btn-line" id="toggleAllPhotosBtn">
+              ${showAllPhotos
+                ? (lang === "ko" ? "갤러리 접기 ↑" : "Show Fewer ↑")
+                : (lang === "ko" ? `전체 ${matchingPhotos.length}장 보기 ↓` : `View All ${matchingPhotos.length} Photos ↓`)}
+            </button>
+          `;
+          document.getElementById("toggleAllPhotosBtn").addEventListener("click", () => {
+            showAllPhotos = !showAllPhotos;
+            renderNewsPage(window.ROMOMO.getLang());
+          });
+        } else {
+          moreWrap.innerHTML = "";
+        }
+
+        // 하단 1단: YouTube Competition Videos + Instagram Feed
+        const vids = D.videos || [];
+        const vidGrid = document.getElementById("newsVideoGrid");
+        if (vidGrid && vids.length) {
+          vidGrid.innerHTML = vids.map(v => `
+            <button type="button" class="video-card js-news-video" data-vid="${v.id}" data-title="${t(v.title).replace(/"/g, "&quot;")}">
+              <div class="video-thumb">
+                <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="${t(v.title)}" loading="lazy">
+                <span class="video-play-btn" aria-hidden="true">▶</span>
+                <span class="video-tag-pill">${t(v.tag)}</span>
+              </div>
+              <div class="video-meta">
+                <span>${v.date}</span>
+                <strong>${t(v.title)}</strong>
+              </div>
+            </button>
+          `).join("");
+          vidGrid.querySelectorAll(".js-news-video").forEach(btn => {
+            btn.addEventListener("click", () => window.ROMOMO.openVideoModal(btn.dataset.vid, btn.dataset.title));
+          });
+        }
+
         document.getElementById("instaMetaNote").textContent = lang === "ko"
           ? `인스타그램 스크랩 연동 피드 · 최근 동기화 ${instaFeed.updatedAt} (${posts.length}건)`
           : `Synced Instagram feed · Last updated ${instaFeed.updatedAt} (${posts.length} posts)`;
