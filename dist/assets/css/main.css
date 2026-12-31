@@ -544,7 +544,13 @@ button.studio-pill:hover {
 }
 
 @media (max-width: 640px) {
-  .research-rail .research-card { flex: 0 0 84%; }
+  .research-rail { gap: 10px; }
+  .research-rail .research-card { flex: 0 0 calc((100% - 10px) / 2); }
+  .research-card.is-compact .research-body { padding: 10px 10px 12px; }
+  .research-card.is-compact .research-num { font-size: 10px; margin-bottom: 4px; }
+  .research-card.is-compact .research-body h3 { font-size: 12.5px; line-height: 1.35; margin-bottom: 8px; }
+  .research-card.is-compact .research-tags { gap: 4px; }
+  .research-card.is-compact .research-tags .chip { font-size: 10px; padding: 2px 6px; }
 }
 
 /* --------------------------------------------------------------------------
@@ -691,7 +697,13 @@ button.studio-pill:hover {
 }
 
 @media (max-width: 600px) {
-  .action-right-grid { grid-template-columns: 1fr; }
+  .action-mosaic { gap: 8px; }
+  .action-tile.is-lead { min-height: 190px; aspect-ratio: 16 / 9; }
+  .action-tile.is-lead .action-caption strong { font-size: 14px; }
+  .action-right-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .action-caption { left: 8px; right: 8px; bottom: 8px; }
+  .action-caption span { font-size: 9.5px; }
+  .action-caption strong { font-size: 11.5px; line-height: 1.3; }
 }
 
 /* --------------------------------------------------------------------------
