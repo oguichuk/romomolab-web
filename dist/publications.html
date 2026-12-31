@@ -13,8 +13,8 @@
   <link rel="canonical" href="https://romomolab.com/publications.html">
   <link rel="icon" type="image/png" href="assets/images/favicon.png">
   <title>Publications | ROMOMO Lab</title>
-  <link rel="stylesheet" href="assets/css/layout.css?v=5">
-  <link rel="stylesheet" href="assets/css/subpage.css?v=5">
+  <link rel="stylesheet" href="assets/css/layout.css?v=8">
+  <link rel="stylesheet" href="assets/css/subpage.css?v=8">
 </head>
 <body data-page="publications">
   <div id="siteHeaderMount"></div>
@@ -177,7 +177,10 @@
                 </h3>
                 <div class="pub-authors">${p.authors}</div>
               </div>
-              <div>
+              <div class="pub-actions">
+                <button type="button" class="btn-cite js-copy-cite" data-idx="${idx}" title="${lang === "ko" ? "인용문 복사" : "Copy citation"}">
+                  ${lang === "ko" ? "인용 복사" : "Cite"}
+                </button>
                 <a class="btn btn-sm btn-line" href="${href}" target="_blank" rel="noreferrer">
                   ${linkTag} ↗
                 </a>
@@ -185,6 +188,22 @@
             </article>
           `;
         }).join("");
+
+        table.querySelectorAll(".js-copy-cite").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const p = filtered[Number(btn.dataset.idx)];
+            if (!p) return;
+            const citeText = `${p.authors} (${p.year}). ${p.title}. ${p.venue}.${p.url ? " " + p.url : ""}`;
+            navigator.clipboard?.writeText(citeText).catch(() => {});
+            const prev = btn.textContent;
+            btn.classList.add("is-copied");
+            btn.textContent = lang === "ko" ? "복사됨 ✓" : "Copied ✓";
+            setTimeout(() => {
+              btn.classList.remove("is-copied");
+              btn.textContent = prev;
+            }, 1600);
+          });
+        });
       }
 
       document.addEventListener("DOMContentLoaded", () => {

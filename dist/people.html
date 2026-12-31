@@ -13,8 +13,8 @@
   <link rel="canonical" href="https://romomolab.com/people.html">
   <link rel="icon" type="image/png" href="assets/images/favicon.png">
   <title>People | ROMOMO Lab</title>
-  <link rel="stylesheet" href="assets/css/layout.css?v=5">
-  <link rel="stylesheet" href="assets/css/subpage.css?v=7">
+  <link rel="stylesheet" href="assets/css/layout.css?v=8">
+  <link rel="stylesheet" href="assets/css/subpage.css?v=8">
 </head>
 <body data-page="people">
   <div id="siteHeaderMount"></div>
@@ -98,7 +98,7 @@
             <div class="people-grid">
               ${g.members.map(m => `
                 <article class="member-card">
-                  <div class="member-avatar" aria-hidden="true">${m.initials}</div>
+                  <div class="member-avatar" data-tier="${g.id}" aria-hidden="true">${m.initials}</div>
                   <div class="member-meta">
                     <strong>${lang === "ko" ? m.nameKo : m.nameEn} <small style="font-weight:500;color:var(--muted);font-size:12.5px;">${lang === "ko" ? m.nameEn : m.nameKo}</small></strong>
                     <span>${t(m.dept)}</span>

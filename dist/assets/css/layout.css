@@ -63,6 +63,10 @@ img, svg, canvas { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 button, input, select { font-family: inherit; font-size: inherit; }
 button { cursor: pointer; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
 .tabular { font-variant-numeric: tabular-nums; }
 
 .container {
@@ -458,6 +462,7 @@ section[id],
   color: rgba(255, 255, 255, 0.72);
   padding: 46px 0 42px;
   margin-top: 64px;
+  border-top: 3px solid var(--brand);
 }
 
 .footer-grid {
