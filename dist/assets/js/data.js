@@ -59,9 +59,7 @@ window.ROMOMO_DATA = {
       period: "ONGOING",
       image: "assets/images/sonata-lv3.jpg",
       photos: [
-        { src: "assets/images/sonata-lv3.jpg", caption: { ko: "현대 쏘나타 기반 LV3 실차 자율주행 차량 (홍익대학교)", en: "Hyundai Sonata LV3 Full-Size Autonomous Vehicle" } },
-        { src: "assets/images/sonata-arch.jpg", caption: { ko: "쏘나타 자율주행 제어 아키텍처 (VLP-16/32 · PwrPak7D-E2 · WAVE V2X · UMS 보드)", en: "Sonata Autonomous System Architecture (LiDAR, GNSS/INS, V2X, UMS Boards)" } },
-        { src: "assets/images/sonata-course.jpg", caption: { ko: "실차 자율주행 시험 코스 및 정밀도로지도 구간", en: "Full-Scale Autonomous Vehicle Proving Track & HD-Map Route" } }
+        { src: "assets/images/sonata-lv3.jpg", caption: { ko: "현대 쏘나타 기반 LV3 실차 자율주행 차량 (홍익대학교)", en: "Hyundai Sonata LV3 Full-Size Autonomous Vehicle" } }
       ],
       title: { ko: "현대 쏘나타 LV3 실차 자율주행 차량 (Sonata Autonomous Vehicle)", en: "Hyundai Sonata LV3 Full-Size Autonomous Vehicle" },
       short: {
@@ -959,12 +957,12 @@ window.ROMOMO_DATA = {
       desc: { ko: "경기도 화성시 기안동 홍익대학교 4차산업혁명캠퍼스 내 10,000 m² 규모 실외 포장·비포장 주행 시험장", en: "Over 10,000 m² of paved and off-road outdoor proving ground at Hongik University Hwaseong Campus." }
     },
     {
-      image: "assets/images/shuttle-lv5-field.jpg",
+      image: "assets/images/platforms-fleet.jpg",
       name: { ko: "12종 이상 자율주행 플랫폼 보유", en: "12+ Owned Autonomous Platforms" },
       desc: { ko: "LV3 자율주행차(쏘나타), LV5 자율주행셔틀(국산·미국), 4족보행·휴머노이드, ERP-42, 국방 UGV, 배달·농업 로봇 등", en: "LV3 car (Sonata), LV5 shuttles, quadruped and humanoid robots, ERP-42, defense UGV, delivery and agricultural robots." }
     },
     {
-      image: "assets/images/kros-racer.jpg",
+      image: "assets/images/facilities-seoul-paju.jpg",
       name: { ko: "서울 연구실 · RMM 파주 팩토리 · Mobile Lab", en: "Seoul Lab, Paju Factory & Mobile Lab" },
       desc: { ko: "서울캠퍼스 연구실·프로토타이핑 랩, 대형 차대 제작용 파주 팩토리 및 현장 운송·관제용 Mobile Lab 운영", en: "Seoul campus research/prototyping labs, Paju chassis fabrication workshop, and an instrumented Mobile Lab." }
     }
