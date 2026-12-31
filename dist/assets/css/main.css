@@ -790,7 +790,7 @@ button.studio-pill:hover {
 }
 
 .partner-card {
-  height: 60px;
+  height: 84px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--line);
   background: #fff;
@@ -798,15 +798,32 @@ button.studio-pill:hover {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 6px 10px;
+  gap: 6px;
+  padding: 10px 12px;
   text-align: center;
-  transition: border-color var(--transition), background var(--transition);
+  transition: border-color var(--transition), background var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+
+.partner-logo-wrap {
+  height: 30px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.partner-logo {
+  max-height: 28px;
+  max-width: 132px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
 }
 
 .partner-card strong { font-size: 13px; font-weight: 700; color: var(--ink); }
-.partner-card span { font-size: 11px; color: var(--muted); }
-.partner-card:hover { border-color: var(--brand); background: var(--brand-50); }
-.partner-card:hover strong { color: var(--brand); }
+.partner-card span { font-size: 11px; color: var(--muted); font-weight: 600; }
+.partner-card:hover { border-color: var(--brand); background: var(--brand-50); box-shadow: var(--shadow-sm); transform: translateY(-2px); }
+.partner-card:hover span { color: var(--brand); }
 
 /* Responsive */
 @media (max-width: 1080px) {

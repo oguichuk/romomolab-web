@@ -13,7 +13,7 @@
   <link rel="icon" type="image/png" href="assets/images/favicon.png">
   <title>People | ROMOMO Lab</title>
   <link rel="stylesheet" href="assets/css/layout.css?v=5">
-  <link rel="stylesheet" href="assets/css/subpage.css?v=5">
+  <link rel="stylesheet" href="assets/css/subpage.css?v=7">
 </head>
 <body data-page="people">
   <div id="siteHeaderMount"></div>
@@ -33,6 +33,7 @@
       <div class="container">
         <div id="professorMount"></div>
         <div id="memberGroupsMount"></div>
+        <div id="collaboratorsMount"></div>
         <p id="alumniNote" style="margin-top:32px;font-size:13.5px;color:var(--muted);padding:16px 20px;background:var(--bg-alt);border:1px solid var(--line);border-radius:8px;"></p>
       </div>
     </section>
@@ -40,7 +41,7 @@
 
   <div id="siteFooterMount"></div>
 
-  <script src="assets/js/data.js?v=5"></script>
+  <script src="assets/js/data.js?v=6"></script>
   <script src="assets/js/common.js?v=5"></script>
   <script>
     (function () {
@@ -107,6 +108,38 @@
             </div>
           </section>
         `).join("");
+
+        document.getElementById("collaboratorsMount").innerHTML = `
+          <section class="people-group" id="collaborators">
+            <div class="people-group-head">
+              <h3>${lang === "ko" ? "협력 연구진 및 기관 (Collaborators & Partners)" : "Collaborators & Partner Institutions"}</h3>
+              <span class="people-count">${String(P.partnerFaculty.length).padStart(2, "0")} ${lang === "ko" ? "기관" : "Partners"}</span>
+            </div>
+            <div class="collab-grid">
+              ${P.partnerFaculty.map(c => {
+                const tagOpen = c.href
+                  ? `<a class="collab-card" href="${c.href}" target="_blank" rel="noreferrer">`
+                  : `<div class="collab-card">`;
+                const tagClose = c.href ? `</a>` : `</div>`;
+                const titleText = lang === "ko" ? c.nameKo : c.nameEn;
+                const orgText = lang === "ko" ? c.orgKo : c.orgEn;
+                const showOrgSub = orgText !== titleText;
+                return `
+                  ${tagOpen}
+                    <div class="collab-logo-box">
+                      <img src="${c.logo}" alt="${orgText}" loading="lazy">
+                    </div>
+                    <div class="collab-meta">
+                      <strong>${titleText}</strong>
+                      ${showOrgSub ? `<span class="collab-org">${orgText}</span>` : ""}
+                      <span class="collab-dept">${t(c.dept)}</span>
+                    </div>
+                  ${tagClose}
+                `;
+              }).join("")}
+            </div>
+          </section>
+        `;
 
         document.getElementById("alumniNote").textContent = t(P.alumniNote);
       }

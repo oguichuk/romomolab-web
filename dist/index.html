@@ -41,7 +41,7 @@
     }
   </script>
   <link rel="stylesheet" href="assets/css/layout.css?v=5">
-  <link rel="stylesheet" href="assets/css/main.css?v=5">
+  <link rel="stylesheet" href="assets/css/main.css?v=6">
   <script type="importmap">
     {
       "imports": {
@@ -289,7 +289,7 @@
 
   <div id="siteFooterMount"></div>
 
-  <script src="assets/js/data.js?v=5"></script>
+  <script src="assets/js/data.js?v=6"></script>
   <script src="assets/js/common.js?v=5"></script>
   <script type="module" src="assets/js/hero3d.js?v=3"></script>
   <script>
@@ -416,9 +416,11 @@
         }
 
         document.getElementById("homePartnersGrid").innerHTML = D.partners.map(p => `
-          <a class="partner-card" href="${p.href}" target="_blank" rel="noreferrer">
-            <strong>${p.name}</strong>
-            <span>${t(p.sub)} ↗</span>
+          <a class="partner-card" href="${p.href}" target="_blank" rel="noreferrer" title="${p.name}">
+            <div class="partner-logo-wrap">
+              <img class="partner-logo" src="${p.logo}" alt="${p.name}" loading="lazy">
+            </div>
+            <span>${p.name} ↗</span>
           </a>
         `).join("");
       }

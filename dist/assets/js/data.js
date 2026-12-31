@@ -642,16 +642,76 @@ window.ROMOMO_DATA = {
     },
     partnerFaculty: [
       {
+        orgKo: "세종대학교",
+        orgEn: "Sejong University",
         nameKo: "신희석 교수",
         nameEn: "Prof. Heeseok Shin",
-        affil: { ko: "세종대학교 우주항공시스템공학부", en: "Sejong University, Aerospace System Engineering" },
-        topic: { ko: "경로 계획, 자율주행 트랙터-트레일러 및 군집 제어", en: "Path Planning, Autonomous Tractor-Trailer & Multi-Vehicle Control" }
+        dept: { ko: "우주항공시스템공학부", en: "Aerospace System Engineering" },
+        logo: "assets/images/logos/sejong.png",
+        href: "https://www.sejong.ac.kr/"
       },
       {
+        orgKo: "청주대학교",
+        orgEn: "Cheongju University",
         nameKo: "김명준 교수",
         nameEn: "Prof. Myeongjun Kim",
-        affil: { ko: "청주대학교 전기제어공학과", en: "Cheongju University, Electrical & Control Engineering" },
-        topic: { ko: "자율주행, 미래 모빌리티 인지 및 측위", en: "Autonomous Driving, Future Mobility Perception & Localization" }
+        dept: { ko: "전기제어공학과", en: "Electrical & Control Engineering" },
+        logo: "assets/images/logos/cju.png",
+        href: "https://www.cju.ac.kr/"
+      },
+      {
+        orgKo: "한국생산기술연구원 (KITECH)",
+        orgEn: "KITECH",
+        nameKo: "조정산 박사",
+        nameEn: "Dr. Jeongsan Cho",
+        dept: { ko: "인간중심로봇연구부문 수석연구원", en: "Principal Researcher, Human-Centered Robotics" },
+        logo: "assets/images/logos/kitech.png",
+        href: "https://www.kitech.re.kr/"
+      },
+      {
+        orgKo: "계명대학교",
+        orgEn: "Keimyung University",
+        nameKo: "유승열 교수",
+        nameEn: "Prof. Seungyeol Yu",
+        dept: { ko: "로봇공학과 · 지능제어", en: "Robotics Engineering & Intelligent Control" },
+        logo: "assets/images/logos/kmu.png",
+        href: "https://www.kmu.ac.kr/"
+      },
+      {
+        orgKo: "한국폴리텍대학",
+        orgEn: "Korea Polytechnics",
+        nameKo: "민경무 교수",
+        nameEn: "Prof. Kyungmoo Min",
+        dept: { ko: "항공모빌리티과 · 센서융합", en: "Aviation Mobility & Sensor Fusion" },
+        logo: "assets/images/logos/kopo.png",
+        href: "https://www.kopo.ac.kr/"
+      },
+      {
+        orgKo: "NI (National Instruments)",
+        orgEn: "NI (National Instruments)",
+        nameKo: "NI",
+        nameEn: "NI",
+        dept: { ko: "계측·제어 하드웨어 및 소프트웨어 협력", en: "Measurement & Control Systems Partner" },
+        logo: "assets/images/logos/ni.png",
+        href: "https://www.ni.com/"
+      },
+      {
+        orgKo: "A2MAC1",
+        orgEn: "A2MAC1",
+        nameKo: "A2MAC1",
+        nameEn: "A2MAC1",
+        dept: { ko: "자동차 벤치마킹 · 모빌리티 데이터 협력", en: "Automotive Benchmarking & Data Partner" },
+        logo: "assets/images/logos/a2mac1.svg",
+        href: "https://www.a2mac1.com/"
+      },
+      {
+        orgKo: "TRAMO",
+        orgEn: "TRAMO",
+        nameKo: "TRAMO",
+        nameEn: "TRAMO",
+        dept: { ko: "로봇 · 모빌리티 기술 협력 기관", en: "Robotics & Mobility Industry Partner" },
+        logo: "assets/images/logos/tramo.svg",
+        href: ""
       }
     ],
     groups: [
@@ -693,7 +753,7 @@ window.ROMOMO_DATA = {
         title: { ko: "졸업생 (Alumni)", en: "Alumni" },
         members: [
           { nameKo: "박종학", nameEn: "Jonghak Park", initials: "JP", dept: { ko: "자율주행 지능로봇 / 기계공학과", en: "Autonomous Robotics / Mech. Eng." }, track: { ko: "M.S. Alumni", en: "M.S. Alumni" } },
-          { nameKo: "조준혁", nameEn: "Junhyeok Jo", initials: "JJ", dept: { ko: "자율주행 지능로봇 / 기계공학과", en: "Autonomous Robotics / Mech. Eng." }, track: { ko: "M.S. Alumni", en: "M.S. Alumni" } },
+          { nameKo: "조준혁", nameEn: "Joonhyuk Cho", initials: "JC", dept: { ko: "자율주행 지능로봇 / 기계공학과", en: "Autonomous Robotics / Mech. Eng." }, track: { ko: "M.S. Alumni", en: "M.S. Alumni" } },
           { nameKo: "윤장호", nameEn: "Jangho Yoon", initials: "JY", dept: { ko: "자율주행 지능로봇 / 기계공학과", en: "Autonomous Robotics / Mech. Eng." }, track: { ko: "M.S. Alumni", en: "M.S. Alumni" } },
           { nameKo: "류효경", nameEn: "Hyogyeong Ryu", initials: "HR", dept: { ko: "자율주행 지능로봇 / 기계공학과", en: "Autonomous Robotics / Mech. Eng." }, track: { ko: "M.S. Alumni", en: "M.S. Alumni" } },
           { nameKo: "국화진", nameEn: "Hwajin Kook", initials: "HK", dept: { ko: "자율주행 지능로봇 / 기계공학과", en: "Autonomous Robotics / Mech. Eng." }, track: { ko: "M.S. Alumni", en: "M.S. Alumni" } },
@@ -1027,11 +1087,11 @@ window.ROMOMO_DATA = {
   ],
 
   partners: [
-    { name: "홍익대학교", sub: { ko: "Hongik University", en: "Hongik University" }, href: "https://www.hongik.ac.kr/" },
-    { name: "제어로봇시스템학회", sub: { ko: "ICROS", en: "ICROS" }, href: "https://icros.org/main/" },
-    { name: "한국로봇학회", sub: { ko: "KROS", en: "KROS" }, href: "https://kros.org/" },
-    { name: "국방로봇학회", sub: { ko: "MRS · Military Robotics", en: "Military Robotics Society" }, href: "https://mrs.or.kr/" },
-    { name: "DBpia", sub: { ko: "연구실 논문 아카이브", en: "Publication Archive" }, href: "https://www.dbpia.co.kr/author/authorDetail?ancId=5456060" },
-    { name: "홍익대 IDAS", sub: { ko: "국제디자인전문대학원", en: "Smart Design Eng." }, href: "https://idas.hongik.ac.kr/" }
+    { name: "홍익대학교", sub: { ko: "Hongik University", en: "Hongik University" }, logo: "assets/images/logos/hongik.svg", href: "https://www.hongik.ac.kr/" },
+    { name: "제어로봇시스템학회", sub: { ko: "ICROS", en: "ICROS" }, logo: "assets/images/logos/icros.png", href: "https://icros.org/main/" },
+    { name: "한국로봇학회", sub: { ko: "KROS", en: "KROS" }, logo: "assets/images/logos/kros.png", href: "https://kros.org/" },
+    { name: "국방로봇학회", sub: { ko: "MRS · 국방로봇학회", en: "Military Robotics Society" }, logo: "assets/images/logos/mrs.svg", href: "https://mrs.or.kr/" },
+    { name: "DBpia", sub: { ko: "연구실 논문 아카이브", en: "Publication Archive" }, logo: "assets/images/logos/dbpia.png", href: "https://www.dbpia.co.kr/author/authorDetail?ancId=5456060" },
+    { name: "홍익대 IDAS", sub: { ko: "국제디자인전문대학원", en: "Smart Design Eng." }, logo: "assets/images/logos/idas.svg", href: "https://idas.hongik.ac.kr/" }
   ]
 };
