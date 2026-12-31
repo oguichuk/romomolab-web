@@ -50,13 +50,14 @@
     <section class="sub-section alt" id="board-gallery-split">
       <div class="container">
         <div class="news-split-grid">
-          <!-- Left Column: Unified Notice Board -->
+          <!-- Left Column: Unified Notice Board (Compact 7-Row Preview + 더보기 -> news-board.html) -->
           <div class="news-split-col" id="board">
             <div class="split-col-head">
               <div>
                 <span class="sec-eyebrow">ARCHIVE</span>
                 <h2 class="sec-title" style="font-size:23px;" data-ko="전체 소식 게시판" data-en="All Updates">전체 소식 게시판</h2>
               </div>
+              <a class="sec-more" href="news-board.html" data-ko="더보기 →" data-en="More →">더보기 →</a>
             </div>
             <div class="pub-filter-group split-filter-bar" id="newsCatFilters">
               <button type="button" class="filter-pill is-active" data-cat="all" data-ko="전체" data-en="All">전체</button>
@@ -68,17 +69,17 @@
             <div class="pub-table" id="newsBoardList"></div>
           </div>
 
-          <!-- Right Column: Event Photo Gallery -->
+          <!-- Right Column: Event Photo Gallery (Compact 2x2 4-Photo Preview + 더보기 -> gallery.html) -->
           <div class="news-split-col" id="photo-archive">
             <div class="split-col-head">
               <div>
                 <span class="sec-eyebrow">PHOTO GALLERY</span>
                 <h2 class="sec-title" style="font-size:23px;" data-ko="현장 활동 포토 갤러리" data-en="Event Photo Gallery">현장 활동 포토 갤러리</h2>
               </div>
+              <a class="sec-more" href="gallery.html" data-ko="더보기 →" data-en="More →">더보기 →</a>
             </div>
             <div class="pub-filter-group split-filter-bar" id="photoGroupFilters"></div>
             <div class="photo-archive-grid is-split-2col" id="photoArchiveGrid"></div>
-            <div id="photoArchiveMoreWrap" style="margin-top:14px;text-align:center;"></div>
           </div>
         </div>
       </div>
@@ -129,7 +130,6 @@
     (function () {
       let activeCat = "all";
       let activePhotoGroup = "all";
-      let showAllPhotos = false;
       const openIds = new Set();
       let instaFeed = {
         account: "romomo.lab",
@@ -178,7 +178,7 @@
           </article>
         `).join("");
 
-        // 2단 좌측: Unified Board (Manual News + Synced Instagram Posts)
+        // 2단 좌측: Compact Notice Board (7 items max on News overview; full list on news-board.html)
         const posts = instaFeed.posts || [];
         const instaAsNews = posts.map(p => ({
           id: p.id,
@@ -191,15 +191,22 @@
           linkLabel: { ko: "Instagram에서 보기", en: "View on Instagram" }
         }));
 
-        const combined = [...D.news, ...instaAsNews].sort((a, b) => b.date.localeCompare(a.date));
-        const filtered = combined.filter(n => {
-          if (activeCat === "all") return true;
+        const sourceList = activeCat === "instagram" ? instaAsNews : D.news;
+        const filtered = sourceList.filter(n => {
+          if (activeCat === "all" || activeCat === "instagram") return true;
           if (activeCat === "award") return n.category === "award" || n.category === "exhibition";
           if (activeCat === "activity") return n.category === "activity" || n.category === "notice";
           return n.category === activeCat;
         });
 
-        document.getElementById("newsBoardList").innerHTML = filtered.map(n => {
+        const hashId = window.location.hash.replace("#", "");
+        const limitedBoard = filtered.slice(0, 8);
+        if (hashId && !limitedBoard.some(x => x.id === hashId)) {
+          const match = filtered.find(x => x.id === hashId);
+          if (match) limitedBoard.push(match);
+        }
+
+        document.getElementById("newsBoardList").innerHTML = limitedBoard.map(n => {
           const isOpen = openIds.has(n.id);
           const isExternal = n.href.startsWith("http");
           return `
@@ -264,13 +271,12 @@
         pFilterEl.querySelectorAll(".filter-pill").forEach(btn => {
           btn.addEventListener("click", () => {
             activePhotoGroup = btn.dataset.pg;
-            showAllPhotos = false;
             renderNewsPage(window.ROMOMO.getLang());
           });
         });
 
         const matchingPhotos = D.photoArchive.filter(p => activePhotoGroup === "all" || p.group === activePhotoGroup);
-        const visiblePhotos = (activePhotoGroup === "all" && !showAllPhotos) ? matchingPhotos.slice(0, 8) : matchingPhotos;
+        const visiblePhotos = matchingPhotos.slice(0, 4);
         const fullLbItems = matchingPhotos.map(p => ({ src: p.src, caption: `${p.date} · ${t(p.title)}` }));
 
         document.getElementById("photoArchiveGrid").innerHTML = visiblePhotos.map((p, i) => `
@@ -288,23 +294,6 @@
         document.querySelectorAll(".js-archive-open").forEach(btn => {
           btn.addEventListener("click", () => window.ROMOMO.openLightbox(fullLbItems, Number(btn.dataset.idx)));
         });
-
-        const moreWrap = document.getElementById("photoArchiveMoreWrap");
-        if (activePhotoGroup === "all" && matchingPhotos.length > 8) {
-          moreWrap.innerHTML = `
-            <button type="button" class="btn btn-sm btn-line" id="toggleAllPhotosBtn">
-              ${showAllPhotos
-                ? (lang === "ko" ? "갤러리 접기 ↑" : "Show Fewer ↑")
-                : (lang === "ko" ? `전체 ${matchingPhotos.length}장 보기 ↓` : `View All ${matchingPhotos.length} Photos ↓`)}
-            </button>
-          `;
-          document.getElementById("toggleAllPhotosBtn").addEventListener("click", () => {
-            showAllPhotos = !showAllPhotos;
-            renderNewsPage(window.ROMOMO.getLang());
-          });
-        } else {
-          moreWrap.innerHTML = "";
-        }
 
         // 하단 1단: YouTube Competition Videos + Instagram Feed
         const vids = D.videos || [];

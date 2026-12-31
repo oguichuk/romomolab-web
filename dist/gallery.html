@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="홍익대학교 ROMOMO Lab 현장 활동 포토 갤러리 (KRoC 2026, 자율주행 로봇레이스, 국제 EV 경진대회, 국방로봇학회, 전시)">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://romomolab.com/gallery.html">
+  <meta property="og:title" content="현장 활동 포토 갤러리 | ROMOMO Lab">
+  <meta property="og:description" content="홍익대학교 ROMOMO Lab 학술대회·경진대회·전시 현장 포토 아카이브">
+  <meta property="og:image" content="https://romomolab.com/assets/images/kroc-team.jpg">
+  <link rel="canonical" href="https://romomolab.com/gallery.html">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <title>현장 활동 포토 갤러리 | ROMOMO Lab</title>
+  <link rel="stylesheet" href="assets/css/layout.css?v=2">
+  <link rel="stylesheet" href="assets/css/subpage.css?v=2">
+</head>
+<body data-page="news">
+  <div id="siteHeaderMount"></div>
+
+  <main>
+    <section class="page-banner">
+      <div class="container page-banner-inner">
+        <div class="breadcrumb">
+          <a href="index.html">Home</a> <span>/</span>
+          <a href="news.html" data-ko="소식" data-en="News">소식</a> <span>/</span>
+          <strong data-ko="현장 활동 포토 갤러리" data-en="Photo Gallery">현장 활동 포토 갤러리</strong>
+        </div>
+        <h1 data-ko="현장 활동 포토 갤러리" data-en="Event Photo Gallery">현장 활동 포토 갤러리</h1>
+        <p data-ko="KRoC 2026, 자율주행 로봇레이스 2·3차대회, 제5회 국제 대학생 EV 자율주행 경진대회, 제6회 국방로봇학회 및 전시 현장 사진 아카이브입니다." data-en="Complete photo archive from KRoC 2026, Autonomous Robot Race, 5th Autonomous EV Competition, 6th Defense Robotics Conference, and exhibitions.">KRoC 2026, 자율주행 로봇레이스 2·3차대회, 제5회 국제 대학생 EV 자율주행 경진대회, 제6회 국방로봇학회 및 전시 현장 사진 아카이브입니다.</p>
+      </div>
+    </section>
+
+    <section class="sub-section">
+      <div class="container">
+        <div class="pub-toolbar">
+          <div class="pub-filter-group" id="fullPhotoFilters"></div>
+          <div style="display:flex;gap:8px;">
+            <a class="btn btn-sm btn-line" href="news-board.html" data-ko="소식 게시판 →" data-en="News Board →">소식 게시판 →</a>
+            <a class="btn btn-sm btn-line" href="news.html" data-ko="← 뉴스 메인" data-en="← Back to News">← 뉴스 메인</a>
+          </div>
+        </div>
+
+        <div class="pub-summary">
+          <span id="galleryCountLabel"></span>
+          <span style="font-size:13px;color:var(--muted);" data-ko="사진을 클릭하면 크게 확대해 좌우로 넘겨볼 수 있습니다." data-en="Click any photograph to open the lightbox viewer.">사진을 클릭하면 크게 확대해 좌우로 넘겨볼 수 있습니다.</span>
+        </div>
+
+        <div class="photo-archive-grid" id="fullPhotoGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooterMount"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script>
+    (function () {
+      let activeGroup = "all";
+
+      function renderGallery(lang) {
+        const D = window.ROMOMO_DATA;
+        const t = (v) => window.ROMOMO.t(v, lang);
+
+        const groups = [
+          { key: "all", label: lang === "ko" ? `전체 (${D.photoArchive.length})` : `All (${D.photoArchive.length})` },
+          { key: "kroc", label: "KRoC 2026" },
+          { key: "roborace", label: lang === "ko" ? "로봇레이스 2·3차" : "Robot Race" },
+          { key: "ev", label: lang === "ko" ? "EV 경진대회" : "EV Comp." },
+          { key: "mrs", label: lang === "ko" ? "국방로봇학회" : "MRS Conf." },
+          { key: "exhibit", label: lang === "ko" ? "전시" : "Exhibitions" }
+        ];
+
+        const fEl = document.getElementById("fullPhotoFilters");
+        fEl.innerHTML = groups.map(g => `
+          <button type="button" class="filter-pill ${activeGroup === g.key ? "is-active" : ""}" data-pg="${g.key}">${g.label}</button>
+        `).join("");
+        fEl.querySelectorAll(".filter-pill").forEach(btn => {
+          btn.addEventListener("click", () => {
+            activeGroup = btn.dataset.pg;
+            renderGallery(window.ROMOMO.getLang());
+          });
+        });
+
+        const visible = D.photoArchive.filter(p => activeGroup === "all" || p.group === activeGroup);
+        document.getElementById("galleryCountLabel").innerHTML = lang === "ko"
+          ? `표시 중인 사진 <strong>${visible.length}</strong>장 / 전체 ${D.photoArchive.length}장`
+          : `Showing <strong>${visible.length}</strong> of ${D.photoArchive.length} photos`;
+
+        const lbItems = visible.map(p => ({ src: p.src, caption: `${p.date} · ${t(p.title)}` }));
+        document.getElementById("fullPhotoGrid").innerHTML = visible.map((p, i) => `
+          <button type="button" class="archive-photo-tile js-full-lb" data-idx="${i}">
+            <div class="archive-photo-box">
+              <img src="${p.src}" alt="${t(p.title)}" loading="lazy">
+            </div>
+            <div class="archive-photo-meta">
+              <span>${p.date}</span>
+              <strong>${t(p.title)}</strong>
+            </div>
+          </button>
+        `).join("");
+
+        document.querySelectorAll(".js-full-lb").forEach(btn => {
+          btn.addEventListener("click", () => window.ROMOMO.openLightbox(lbItems, Number(btn.dataset.idx)));
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const params = new URLSearchParams(window.location.search);
+        const g = params.get("group");
+        if (g) activeGroup = g;
+        renderGallery(window.ROMOMO.getLang());
+        window.ROMOMO.onLangChange(renderGallery);
+      });
+    })();
+  </script>
+</body>
+</html>

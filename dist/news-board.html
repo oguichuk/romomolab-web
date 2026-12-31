@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="홍익대학교 ROMOMO Lab 전체 소식 및 공지 게시판 (수상·전시·연구·대학원 모집·인스타그램)">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://romomolab.com/news-board.html">
+  <meta property="og:title" content="전체 소식 게시판 | ROMOMO Lab">
+  <meta property="og:description" content="홍익대학교 ROMOMO Lab 전체 소식, 공지, 수상 기록 및 모집 안내">
+  <meta property="og:image" content="https://romomolab.com/assets/images/kroc-team.jpg">
+  <link rel="canonical" href="https://romomolab.com/news-board.html">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <title>전체 소식 게시판 | ROMOMO Lab</title>
+  <link rel="stylesheet" href="assets/css/layout.css?v=2">
+  <link rel="stylesheet" href="assets/css/subpage.css?v=2">
+</head>
+<body data-page="news">
+  <div id="siteHeaderMount"></div>
+
+  <main>
+    <section class="page-banner">
+      <div class="container page-banner-inner">
+        <div class="breadcrumb">
+          <a href="index.html">Home</a> <span>/</span>
+          <a href="news.html" data-ko="소식" data-en="News">소식</a> <span>/</span>
+          <strong data-ko="전체 소식 게시판" data-en="All Updates">전체 소식 게시판</strong>
+        </div>
+        <h1 data-ko="전체 소식 게시판" data-en="All News & Notices">전체 소식 게시판</h1>
+        <p data-ko="ROMOMO Lab의 학술대회 수상, 연구 활동, 전시, 대학원 모집 공고 및 @romomo.lab 인스타그램 소식을 모두 모아 검색할 수 있습니다." data-en="Complete searchable archive of conference awards, research updates, exhibitions, admissions notices, and @romomo.lab posts.">ROMOMO Lab의 학술대회 수상, 연구 활동, 전시, 대학원 모집 공고 및 @romomo.lab 인스타그램 소식을 모두 모아 검색할 수 있습니다.</p>
+      </div>
+    </section>
+
+    <section class="sub-section">
+      <div class="container">
+        <div class="pub-toolbar">
+          <div class="pub-filter-group" id="boardCatFilters">
+            <button type="button" class="filter-pill is-active" data-cat="all" data-ko="전체" data-en="All">전체</button>
+            <button type="button" class="filter-pill" data-cat="award" data-ko="수상·전시" data-en="Awards">수상·전시</button>
+            <button type="button" class="filter-pill" data-cat="activity" data-ko="연구·행사" data-en="Lab & Events">연구·행사</button>
+            <button type="button" class="filter-pill" data-cat="recruit" data-ko="모집" data-en="Recruiting">모집</button>
+            <button type="button" class="filter-pill" data-cat="instagram">Instagram</button>
+          </div>
+          <div class="pub-controls-right">
+            <input type="search" id="boardSearchInput" class="pub-search"
+              placeholder="제목 · 내용 검색"
+              data-placeholder-ko="제목 · 내용 검색"
+              data-placeholder-en="Search title or summary...">
+          </div>
+        </div>
+
+        <div class="pub-summary">
+          <span id="boardCountLabel"></span>
+          <div style="display:flex;gap:8px;">
+            <a class="btn btn-sm btn-line" href="gallery.html" data-ko="포토 갤러리 →" data-en="Photo Gallery →">포토 갤러리 →</a>
+            <a class="btn btn-sm btn-line" href="news.html" data-ko="← 뉴스 메인" data-en="← Back to News">← 뉴스 메인</a>
+          </div>
+        </div>
+
+        <div class="pub-table" id="fullNewsBoardList"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooterMount"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script>
+    (function () {
+      let activeCat = "all";
+      let query = "";
+      const openIds = new Set();
+      let instaFeed = { profileUrl: "https://www.instagram.com/romomo.lab/", posts: [] };
+
+      async function loadFeed() {
+        try {
+          const res = await fetch("assets/data/instagram_feed.json", { cache: "no-store" });
+          if (res.ok) instaFeed = await res.json();
+        } catch (_) {}
+        renderBoard(window.ROMOMO.getLang());
+        const hash = window.location.hash.replace("#", "");
+        if (hash) {
+          const target = document.getElementById(hash);
+          if (target) setTimeout(() => target.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+        }
+      }
+
+      function renderBoard(lang) {
+        const D = window.ROMOMO_DATA;
+        const t = (v) => window.ROMOMO.t(v, lang);
+
+        const instaAsNews = (instaFeed.posts || []).map(p => ({
+          id: p.id,
+          date: p.date,
+          category: "instagram",
+          catLabel: { ko: "인스타", en: "Insta" },
+          title: p.title,
+          summary: p.caption,
+          href: p.permalink || instaFeed.profileUrl,
+          linkLabel: { ko: "Instagram에서 보기", en: "View on Instagram" }
+        }));
+
+        const sourceList = activeCat === "instagram"
+          ? instaAsNews
+          : [...D.news, ...(activeCat === "all" ? instaAsNews : [])].sort((a, b) => b.date.localeCompare(a.date));
+
+        const q = query.trim().toLowerCase();
+        const filtered = sourceList.filter(n => {
+          if (activeCat === "award" && !(n.category === "award" || n.category === "exhibition")) return false;
+          if (activeCat === "activity" && !(n.category === "activity" || n.category === "notice")) return false;
+          if (activeCat === "recruit" && n.category !== "recruit") return false;
+          if (activeCat === "instagram" && n.category !== "instagram") return false;
+          if (q) {
+            const hay = `${t(n.title)} ${t(n.summary)} ${n.date}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        document.getElementById("boardCountLabel").innerHTML = lang === "ko"
+          ? `총 <strong>${filtered.length}</strong>건의 소식`
+          : `Showing <strong>${filtered.length}</strong> updates`;
+
+        const container = document.getElementById("fullNewsBoardList");
+        if (!filtered.length) {
+          container.innerHTML = `<div style="padding:48px 20px;text-align:center;color:var(--muted);">${
+            lang === "ko" ? "조건에 일치하는 소식이 없습니다." : "No matching updates found."
+          }</div>`;
+          return;
+        }
+
+        container.innerHTML = filtered.map(n => {
+          const isOpen = openIds.has(n.id);
+          const isExternal = n.href.startsWith("http");
+          return `
+            <article class="news-board-row ${isOpen ? "is-open" : ""}" id="${n.id}">
+              <button type="button" class="news-board-trigger js-news-toggle" data-id="${n.id}" aria-expanded="${isOpen}">
+                <span class="badge-cat" data-tone="${n.category}">${t(n.catLabel)}</span>
+                <strong style="font-size:14.5px;font-weight:600;color:var(--ink);">${t(n.title)}</strong>
+                <span class="board-row-date">${n.date}</span>
+                <span class="chevron" style="color:var(--muted);font-weight:700;">${isOpen ? "−" : "+"}</span>
+              </button>
+              <div class="news-board-detail">
+                <p style="margin:0 0 12px;">${t(n.summary)}</p>
+                ${n.gallery && n.gallery.length ? `
+                  <div class="news-inline-gallery">
+                    ${n.gallery.map((src, idx) => `
+                      <button type="button" class="js-inline-lb" data-news-id="${n.id}" data-idx="${idx}" style="border:1px solid var(--line);padding:0;border-radius:6px;overflow:hidden;aspect-ratio:4/3;background:var(--bg-alt);">
+                        <img src="${src}" alt="${t(n.title)}" loading="lazy" style="width:100%;height:100%;object-fit:cover;">
+                      </button>
+                    `).join("")}
+                  </div>
+                ` : ""}
+                <a class="btn btn-sm btn-line" href="${n.href}" ${isExternal ? 'target="_blank" rel="noreferrer"' : ""}>
+                  ${t(n.linkLabel)} ${isExternal ? "↗" : "→"}
+                </a>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        document.querySelectorAll(".js-news-toggle").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.id;
+            if (openIds.has(id)) openIds.delete(id);
+            else openIds.add(id);
+            renderBoard(window.ROMOMO.getLang());
+          });
+        });
+
+        document.querySelectorAll(".js-inline-lb").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const item = D.news.find(x => x.id === btn.dataset.newsId);
+            if (!item || !item.gallery) return;
+            const lbItems = item.gallery.map(src => ({ src, caption: `${item.date} · ${t(item.title)}` }));
+            window.ROMOMO.openLightbox(lbItems, Number(btn.dataset.idx));
+          });
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const hash = window.location.hash.replace("#", "");
+        if (hash && hash.startsWith("news-")) openIds.add(hash);
+
+        document.querySelectorAll("#boardCatFilters .filter-pill").forEach(btn => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll("#boardCatFilters .filter-pill").forEach(x => x.classList.remove("is-active"));
+            btn.classList.add("is-active");
+            activeCat = btn.dataset.cat;
+            renderBoard(window.ROMOMO.getLang());
+          });
+        });
+
+        document.getElementById("boardSearchInput").addEventListener("input", e => {
+          query = e.target.value;
+          renderBoard(window.ROMOMO.getLang());
+        });
+
+        loadFeed();
+        window.ROMOMO.onLangChange(renderBoard);
+      });
+    })();
+  </script>
+</body>
+</html>
