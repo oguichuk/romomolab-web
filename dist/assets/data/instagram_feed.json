@@ -1,0 +1,127 @@
+{
+  "account": "romomo.lab",
+  "profileUrl": "https://www.instagram.com/romomo.lab/",
+  "updatedAt": "2026-12-31",
+  "posts": [
+    {
+      "id": "ig-DhmU667y1lR",
+      "date": "2026.12.31",
+      "title": {
+        "ko": "KRoC 2027 휴머노이드 자율주행 대비 로보티즈 사피엔스 도입",
+        "en": "ROBOTIS Sapiens Humanoid Acquired for KRoC 2027"
+      },
+      "caption": {
+        "ko": "KRoC 휴머노이드 자율주행 대회를 위해 로보티즈에 방문하여 사피엔스 휴머노이드 로봇을 연구실로 수령했습니다.",
+        "en": "Visited ROBOTIS to receive the Sapiens humanoid platform for the KRoC 2027 Humanoid Autonomous Driving Competition."
+      },
+      "image": "assets/images/insta/ig-DhmU667y1lR.jpg",
+      "permalink": "https://www.instagram.com/romomo.lab/reel/DhmU667y1lR/",
+      "category": "instagram"
+    },
+    {
+      "id": "ig-Dhkz4Jlyy7N",
+      "date": "2026.12.30",
+      "title": {
+        "ko": "KRoC 2027 대비 4족보행 로봇 GPS 주행 및 장애물 회피 훈련",
+        "en": "KRoC 2027 Quadruped Robot GPS Navigation and Obstacle Avoidance"
+      },
+      "caption": {
+        "ko": "KRoC 2027을 준비 중인 ROMOMO LAB의 4족보행 로봇이 GPS 경로 추종과 장애물 회피 야외 훈련을 수행했습니다.",
+        "en": "Outdoor GPS path-tracking and obstacle avoidance training of ROMOMO Lab's quadruped robot for KRoC 2027."
+      },
+      "image": "assets/images/insta/ig-Dhkz4Jlyy7N.jpg",
+      "permalink": "https://www.instagram.com/romomo.lab/reel/Dhkz4Jlyy7N/",
+      "category": "instagram"
+    },
+    {
+      "id": "ig-DhHXazUkvmq",
+      "date": "2026.12.19",
+      "title": {
+        "ko": "2026 제6회 국방로봇학회 구두발표 3편 및 우수포스터상 수상",
+        "en": "6th Defense Robotics Conference: 3 Oral Presentations & Award"
+      },
+      "caption": {
+        "ko": "김정은·이상희·백승태 연구원의 구두발표 3편과 김봉상·윤장호·문희창 연구팀의 휠 슬립 검출 및 차동 잠금장치 제어 수상 기록입니다.",
+        "en": "Three oral presentations (Jungeun Kim, Sanghui Lee, Seungtae Paik) and award for wheel-slip detection and differential-lock control."
+      },
+      "image": "assets/images/insta/ig-DhHXazUkvmq.jpg",
+      "permalink": "https://www.instagram.com/romomo.lab/p/DhHXazUkvmq/",
+      "category": "instagram"
+    },
+    {
+      "id": "ig-DhHWtoSyPLb",
+      "date": "2026.12.19",
+      "title": {
+        "ko": "학부 연구 소모임 1/10 스케일 자율주행 자체 레이싱 대회",
+        "en": "Undergraduate 1/10-Scale Autonomous Racing Competition"
+      },
+      "caption": {
+        "ko": "Vision 기반 2팀과 IR 기반 2팀, 총 4개 학부 팀이 차량 제작부터 자율주행 소프트웨어 구현까지 수행한 자체 레이싱 대회 기록입니다.",
+        "en": "Four undergraduate teams (two vision-based and two IR-based) competed in ROMOMO Lab's 1/10-scale autonomous racing event."
+      },
+      "image": "assets/images/insta/ig-DhHWtoSyPLb.jpg",
+      "permalink": "https://www.instagram.com/romomo.lab/reel/DhHWtoSyPLb/",
+      "category": "instagram"
+    },
+    {
+      "id": "ig-DdsUEjpSUa1",
+      "date": "2026.09.25",
+      "title": {
+        "ko": "2027학년도 전기 대학원생(석·박사) 모집 – 보행로봇 분야",
+        "en": "2027 Spring Graduate Admissions: Legged Robotics Track"
+      },
+      "caption": {
+        "ko": "산업융합협동과정 자율주행지능로봇 전공 보행로봇 자율주행 및 지능형 로봇 시스템 분야 석·박사 모집 안내입니다.",
+        "en": "Graduate admissions notice for legged robot autonomous navigation, localization, perception, and intelligent systems."
+      },
+      "image": "assets/images/insta/ig-DdsUEjpSUa1.jpg",
+      "permalink": "https://www.instagram.com/romomo.lab/reel/DdsUEjpSUa1/",
+      "category": "instagram"
+    },
+    {
+      "id": "ig-DbUsk6Fv5Zm",
+      "date": "2026.07.28",
+      "title": {
+        "ko": "2027학년도 1학기 대학원생(석·박사) 모집 – 드론(UAV) 분야",
+        "en": "2027 Spring Graduate Admissions: Autonomous UAV Track"
+      },
+      "caption": {
+        "ko": "무인항공기(드론) 플랫폼 설계, 자율비행 제어, 센서 퓨전 및 컴퓨터 비전 분야 석·박사 신입생 모집 안내입니다.",
+        "en": "Graduate admissions notice for autonomous UAV platforms, localization and mapping, sensor fusion, and flight control."
+      },
+      "image": "assets/images/insta/ig-DbUsk6Fv5Zm.jpg",
+      "permalink": "https://www.instagram.com/romomo.lab/reel/DbUsk6Fv5Zm/",
+      "category": "instagram"
+    },
+    {
+      "id": "ig-DaXLmixSYLJ",
+      "date": "2026.07.04",
+      "title": {
+        "ko": "2027학년도 1학기 ROMOMO LAB 대학원생(석·박사) 모집",
+        "en": "2027 Spring Graduate Admissions: ROMOMO Lab"
+      },
+      "caption": {
+        "ko": "자율주행, SLAM·측위, 센서 퓨전, 제어 시스템 및 로봇 디자인 분야 석·박사 신입생 모집 안내(등록금 50% 장학금 지원)입니다.",
+        "en": "General graduate recruitment across autonomous driving, localization and mapping, sensor fusion, control, and robot design."
+      },
+      "image": "assets/images/insta/ig-DaXLmixSYLJ.jpg",
+      "permalink": "https://www.instagram.com/romomo.lab/reel/DaXLmixSYLJ/",
+      "category": "instagram"
+    },
+    {
+      "id": "ig-DaDeQVxSU3U",
+      "date": "2026.06.27",
+      "title": {
+        "ko": "2025 서울모빌리티쇼(KINTEX) ROMOB 목적기반차량 전시",
+        "en": "2025 Seoul Motor Show (KINTEX): ROMOB PBV Showcase"
+      },
+      "caption": {
+        "ko": "투명 LED 사이니지 ROMOB과 LiDAR 기반 자율주행 목적기반차량(PBV)의 킨텍스 서울모빌리티쇼 전시 기록입니다.",
+        "en": "ROMOMO Lab's transparent LED signage ROMOB and LiDAR-equipped purpose-built vehicles exhibited at KINTEX."
+      },
+      "image": "assets/images/insta/ig-DaDeQVxSU3U.jpg",
+      "permalink": "https://www.instagram.com/romomo.lab/reel/DaDeQVxSU3U/",
+      "category": "instagram"
+    }
+  ]
+}

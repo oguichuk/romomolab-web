@@ -1,0 +1,13 @@
+# Local backups, planning documents, and build scratch files
+outputs/
+backup_old_dist/
+.openai/
+*.docx
+PUBLICATIONS_RESEARCH.md
+
+# OS / Editor / Python cache
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+.env

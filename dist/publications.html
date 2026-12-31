@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="홍익대학교 ROMOMO Lab 2017–2026 전체 논문 목록 (SCIE·SCOPUS·KCI·학술대회)">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://romomolab.com/publications.html">
+  <meta property="og:title" content="Publications | ROMOMO Lab">
+  <meta property="og:description" content="문희창 교수 및 ROMOMO Lab 2017–2026 SCIE, SCOPUS, KCI 및 학술대회 발표 논문 목록">
+  <meta property="og:image" content="https://romomolab.com/assets/images/smrc-lab.jpg">
+  <link rel="canonical" href="https://romomolab.com/publications.html">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <title>Publications | ROMOMO Lab</title>
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/subpage.css">
+</head>
+<body data-page="publications">
+  <div id="siteHeaderMount"></div>
+
+  <main>
+    <section class="page-banner">
+      <div class="container page-banner-inner">
+        <div class="breadcrumb">
+          <a href="index.html">Home</a> <span>/</span> <strong data-ko="논문" data-en="Publications">논문</strong>
+        </div>
+        <h1 data-ko="Publications" data-en="Publications">Publications</h1>
+        <p data-ko="2017년부터 현재까지 문희창 교수 및 ROMOMO Lab 연구진이 발표한 국제 저널(SCIE), 제어로봇시스템학회(SCOPUS), 국내 등재학술지(KCI) 및 학술대회 논문 목록입니다." data-en="Complete 2017–2026 SCIE, SCOPUS (Journal of ICROS), KCI journal, and conference publications by Prof. Heechang Moon and ROMOMO Lab.">2017년부터 현재까지 문희창 교수 및 ROMOMO Lab 연구진이 발표한 국제 저널(SCIE), 제어로봇시스템학회(SCOPUS), 국내 등재학술지(KCI) 및 학술대회 논문 목록입니다.</p>
+      </div>
+    </section>
+
+    <section class="sub-section">
+      <div class="container">
+        <div class="pub-toolbar">
+          <div class="pub-filter-group" id="pubTypeFilters" role="group" aria-label="Publication type filter"></div>
+          <div class="pub-controls-right">
+            <select id="pubYearSelect" class="pub-select" aria-label="Filter by year"></select>
+            <input type="search" id="pubSearchInput" class="pub-search"
+              placeholder="제목 · 저자 · 학술지 검색"
+              data-placeholder-ko="제목 · 저자 · 학술지 검색"
+              data-placeholder-en="Search title, author, or venue...">
+          </div>
+        </div>
+
+        <div class="pub-summary">
+          <span id="pubCountLabel"></span>
+          <a href="https://www.dbpia.co.kr/author/authorDetail?ancId=5456060" target="_blank" rel="noreferrer" class="btn btn-sm btn-line" data-ko="DBpia 저자 프로필 ↗" data-en="DBpia Author Profile ↗">
+            DBpia 저자 프로필 ↗
+          </a>
+        </div>
+
+        <div class="pub-table" id="pubTable"></div>
+
+        <p id="pubScopeNote" style="margin-top:20px;font-size:13px;color:var(--muted);"></p>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooterMount"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script>
+    (function () {
+      let state = { type: "all", year: "all", query: "" };
+
+      function getPubUrl(p) {
+        if (p.url) return p.url;
+        if (p.node) return `https://www.dbpia.co.kr/journal/articleDetail?nodeId=${p.node}`;
+        return window.ROMOMO_DATA.lab.dbpiaAuthorUrl;
+      }
+
+      function typeLabel(type, lang) {
+        if (type === "intl") return lang === "ko" ? "국제저널" : "INTL";
+        if (type === "journal") return lang === "ko" ? "국내저널" : "DOMESTIC";
+        return lang === "ko" ? "학술대회" : "CONF";
+      }
+
+      function renderFilterPills(lang) {
+        const all = window.ROMOMO_DATA.publications;
+        const counts = {
+          all: all.length,
+          intl: all.filter(p => p.index === "SCIE").length,
+          scopus: all.filter(p => p.index === "SCOPUS").length,
+          kci: all.filter(p => p.index === "KCI").length,
+          conference: all.filter(p => p.type === "conference").length
+        };
+
+        const pills = [
+          { key: "all", label: lang === "ko" ? `전체 (${counts.all})` : `All (${counts.all})` },
+          { key: "intl", label: `SCIE (${counts.intl})` },
+          { key: "scopus", label: `SCOPUS (${counts.scopus})` },
+          { key: "kci", label: `KCI (${counts.kci})` },
+          { key: "conference", label: lang === "ko" ? `학술대회 (${counts.conference})` : `Conferences (${counts.conference})` }
+        ];
+
+        const wrap = document.getElementById("pubTypeFilters");
+        wrap.innerHTML = pills.map(item => `
+          <button type="button" class="filter-pill ${state.type === item.key ? "is-active" : ""}" data-type="${item.key}">
+            ${item.label}
+          </button>
+        `).join("");
+
+        wrap.querySelectorAll(".filter-pill").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.type = btn.dataset.type;
+            renderFilterPills(window.ROMOMO.getLang());
+            renderPubs(window.ROMOMO.getLang());
+          });
+        });
+      }
+
+      function populateYears(lang) {
+        const select = document.getElementById("pubYearSelect");
+        const years = [...new Set(window.ROMOMO_DATA.publications.map(p => p.year))];
+        const prev = state.year;
+        select.innerHTML = `<option value="all">${lang === "ko" ? "전체 연도 (2017–2026)" : "All Years (2017–2026)"}</option>` +
+          years.map(y => `<option value="${y}">${y}</option>`).join("");
+        select.value = prev;
+      }
+
+      function renderPubs(lang) {
+        const all = window.ROMOMO_DATA.publications;
+        const q = state.query.trim().toLowerCase();
+
+        const filtered = all.filter(p => {
+          if (state.type === "intl" && p.index !== "SCIE") return false;
+          else if (state.type === "scopus" && p.index !== "SCOPUS") return false;
+          else if (state.type === "kci" && p.index !== "KCI") return false;
+          else if (state.type === "conference" && p.type !== "conference") return false;
+          if (state.year !== "all" && p.year !== state.year) return false;
+          if (q) {
+            const hay = `${p.title} ${p.authors} ${p.venue} ${p.date} ${p.index || ""}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        document.getElementById("pubCountLabel").innerHTML = lang === "ko"
+          ? `검색 결과 <strong>${filtered.length}</strong>편 / 전체 ${all.length}편`
+          : `Showing <strong>${filtered.length}</strong> of ${all.length} publications`;
+
+        document.getElementById("pubScopeNote").textContent = lang === "ko"
+          ? "※ MDPI(SCIE), Elsevier(SCIE), 제어로봇시스템학회 논문지(SCOPUS), 한국로봇학회·국방로봇학회·전자공학회(KCI) 및 학술대회 2017–2026년 논문 목록입니다. 각 항목을 누르면 원문(DOI/DBpia)으로 이동합니다."
+          : "※ Verified 2017–2026 publications across SCIE, SCOPUS (Journal of ICROS), KCI journals, and conferences.";
+
+        const table = document.getElementById("pubTable");
+        if (!filtered.length) {
+          table.innerHTML = `<div style="padding:48px 20px;text-align:center;color:var(--muted);">${
+            lang === "ko" ? "조건에 일치하는 논문이 없습니다." : "No matching publications found."
+          }</div>`;
+          return;
+        }
+
+        table.innerHTML = filtered.map((p, idx) => {
+          const href = getPubUrl(p);
+          const linkTag = p.sourceLabel || "DBpia";
+          const idxBadge = p.index === "SCOPUS"
+            ? `<span class="badge-cat" data-tone="scopus">SCOPUS</span>`
+            : p.index === "SCIE"
+              ? `<span class="badge-cat" data-tone="scie">SCIE</span>`
+              : p.index === "KCI"
+                ? `<span class="badge-cat" data-tone="kci">KCI</span>`
+                : `<span class="badge-cat" data-tone="conference">${lang === "ko" ? "학술대회" : "CONF"}</span>`;
+          return `
+            <article class="pub-row">
+              <div class="pub-idx">${String(filtered.length - idx).padStart(2, "0")}</div>
+              <div class="pub-date tabular">${p.date}</div>
+              <div>
+                <div class="pub-body-meta">
+                  ${idxBadge}
+                  <span>${p.venue}</span>
+                </div>
+                <h3 class="pub-title">
+                  <a href="${href}" target="_blank" rel="noreferrer">${p.title}</a>
+                </h3>
+                <div class="pub-authors">${p.authors}</div>
+              </div>
+              <div>
+                <a class="btn btn-sm btn-line" href="${href}" target="_blank" rel="noreferrer">
+                  ${linkTag} ↗
+                </a>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const params = new URLSearchParams(window.location.search);
+        const paramType = params.get("type");
+        if (paramType && ["all", "intl", "scopus", "kci", "conference"].includes(paramType)) {
+          state.type = paramType;
+        }
+
+        document.getElementById("pubYearSelect").addEventListener("change", e => {
+          state.year = e.target.value;
+          renderPubs(window.ROMOMO.getLang());
+        });
+
+        document.getElementById("pubSearchInput").addEventListener("input", e => {
+          state.query = e.target.value;
+          renderPubs(window.ROMOMO.getLang());
+        });
+
+        const init = (lang) => {
+          renderFilterPills(lang);
+          populateYears(lang);
+          renderPubs(lang);
+        };
+        init(window.ROMOMO.getLang());
+        window.ROMOMO.onLangChange(init);
+      });
+    })();
+  </script>
+</body>
+</html>

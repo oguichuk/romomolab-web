@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="홍익대학교 ROMOMO Lab 지도교수 문희창 및 연구실 구성원">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://romomolab.com/people.html">
+  <meta property="og:title" content="People | ROMOMO Lab">
+  <meta property="og:description" content="홍익대학교 ROMOMO Lab 지도교수, 박사후연구원, 대학원 재학생 및 졸업생 현황">
+  <meta property="og:image" content="https://romomolab.com/assets/images/prof-moon.jpg">
+  <link rel="canonical" href="https://romomolab.com/people.html">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <title>People | ROMOMO Lab</title>
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/subpage.css">
+</head>
+<body data-page="people">
+  <div id="siteHeaderMount"></div>
+
+  <main>
+    <section class="page-banner">
+      <div class="container page-banner-inner">
+        <div class="breadcrumb">
+          <a href="index.html">Home</a> <span>/</span> <strong data-ko="구성원" data-en="People">구성원</strong>
+        </div>
+        <h1 data-ko="People" data-en="People">People</h1>
+        <p data-ko="홍익대학교 ROMOMO Lab 지도교수, 박사후연구원, 대학원 재학생 및 졸업생 현황입니다." data-en="Faculty, post-doctoral researcher, graduate students, and alumni of ROMOMO Lab at Hongik University.">홍익대학교 ROMOMO Lab 지도교수, 박사후연구원, 대학원 재학생 및 졸업생 현황입니다.</p>
+      </div>
+    </section>
+
+    <section class="sub-section">
+      <div class="container">
+        <div id="professorMount"></div>
+        <div id="memberGroupsMount"></div>
+        <p id="alumniNote" style="margin-top:32px;font-size:13.5px;color:var(--muted);padding:16px 20px;background:var(--bg-alt);border:1px solid var(--line);border-radius:8px;"></p>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooterMount"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script>
+    (function () {
+      function renderPeople(lang) {
+        const P = window.ROMOMO_DATA.people;
+        const prof = P.professor;
+        const t = (v) => window.ROMOMO.t(v, lang);
+
+        document.getElementById("professorMount").innerHTML = `
+          <section id="professor">
+            <article class="pi-card pi-card-rich">
+              <div class="pi-photo-wrap">
+                <img src="${prof.photo}" alt="${prof.nameKo} (${prof.nameEn})">
+              </div>
+              <div class="pi-info">
+                <span class="sec-eyebrow" style="margin-bottom:4px;">${t(prof.role)}</span>
+                <h2>${prof.nameKo} <small>${prof.nameEn}</small></h2>
+                <p style="white-space:pre-line;">${t(prof.dept)}</p>
+                <p style="font-size:13.5px;color:var(--muted);">
+                  <strong>${lang === "ko" ? "연구실" : "Office"}</strong> ${t(prof.office)} &nbsp;·&nbsp;
+                  <strong>TEL</strong> ${prof.phone} &nbsp;·&nbsp;
+                  <strong>E-mail</strong> <a href="mailto:${prof.email}" style="color:var(--brand);text-decoration:underline;">${prof.email}</a>
+                </p>
+                <div class="pi-bio-grid">
+                  <div>
+                    <h4>${lang === "ko" ? "학력" : "Education"}</h4>
+                    <ul>${prof.education[lang].map(i => `<li>${i}</li>`).join("")}</ul>
+                  </div>
+                  <div>
+                    <h4>${lang === "ko" ? "주요 경력" : "Career"}</h4>
+                    <ul>${prof.career[lang].map(i => `<li>${i}</li>`).join("")}</ul>
+                  </div>
+                  <div>
+                    <h4>${lang === "ko" ? "주요 수상" : "Selected Honors"}</h4>
+                    <ul>${prof.honors[lang].map(i => `<li>${i}</li>`).join("")}</ul>
+                  </div>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;">
+                  <a class="btn btn-sm btn-solid" href="mailto:${prof.email}">${prof.email} ↗</a>
+                  <a class="btn btn-sm btn-line" href="${window.ROMOMO_DATA.lab.dbpiaAuthorUrl}" target="_blank" rel="noreferrer">DBpia Profile ↗</a>
+                </div>
+              </div>
+            </article>
+          </section>
+        `;
+
+        document.getElementById("memberGroupsMount").innerHTML = P.groups.map(g => `
+          <section class="people-group" id="${g.id}">
+            <div class="people-group-head">
+              <h3>${t(g.title)}</h3>
+              <span class="people-count">${String(g.members.length).padStart(2, "0")} ${lang === "ko" ? "명" : "Members"}</span>
+            </div>
+            <div class="people-grid">
+              ${g.members.map(m => `
+                <article class="member-card">
+                  <div class="member-avatar" aria-hidden="true">${m.initials}</div>
+                  <div class="member-meta">
+                    <strong>${lang === "ko" ? m.nameKo : m.nameEn} <small style="font-weight:500;color:var(--muted);font-size:12.5px;">${lang === "ko" ? m.nameEn : m.nameKo}</small></strong>
+                    <span>${t(m.dept)}</span>
+                    <span style="font-size:11.5px;color:var(--brand);font-weight:600;margin-top:3px;">${t(m.track)}</span>
+                  </div>
+                </article>
+              `).join("")}
+            </div>
+          </section>
+        `).join("");
+
+        document.getElementById("alumniNote").textContent = t(P.alumniNote);
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        renderPeople(window.ROMOMO.getLang());
+        window.ROMOMO.onLangChange(renderPeople);
+      });
+    })();
+  </script>
+</body>
+</html>

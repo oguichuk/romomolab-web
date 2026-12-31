@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="홍익대학교 ROMOMO Lab 연구 분야, 로드맵 및 주요 자율주행 플랫폼">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://romomolab.com/research.html">
+  <meta property="og:title" content="Research & Platforms | ROMOMO Lab">
+  <meta property="og:description" content="홍익대학교 ROMOMO Lab 6대 연구 로드맵 및 자율주행 차량·보행 로봇·UGV·PBM·UAV 플랫폼">
+  <meta property="og:image" content="https://romomolab.com/assets/images/ev-hirace-team.jpg">
+  <link rel="canonical" href="https://romomolab.com/research.html">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <title>Research | ROMOMO Lab</title>
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/subpage.css">
+</head>
+<body data-page="research">
+  <div id="siteHeaderMount"></div>
+
+  <main>
+    <section class="page-banner">
+      <div class="container page-banner-inner">
+        <div class="breadcrumb">
+          <a href="index.html">Home</a> <span>/</span> <strong data-ko="연구 및 플랫폼" data-en="Research & Platforms">연구 및 플랫폼</strong>
+        </div>
+        <h1 data-ko="Research & Platforms" data-en="Research & Platforms">Research & Platforms</h1>
+        <p data-ko="ROMOMO Lab의 6대 핵심 기술 로드맵과 자율주행 차량, 보행 로봇, 다중 AMR, 목적기반모빌리티(PBM), 국방 UGV 및 무인항공기(UAV) 연구 프로젝트를 통합 정리했습니다." data-en="Six-domain research roadmap and unified autonomous vehicle, legged robot, multi-AMR, PBM, defense UGV, and UAV research programs.">ROMOMO Lab의 6대 핵심 기술 로드맵과 자율주행 차량, 보행 로봇, 다중 AMR, 목적기반모빌리티(PBM), 국방 UGV 및 무인항공기(UAV) 연구 프로젝트를 통합 정리했습니다.</p>
+      </div>
+    </section>
+
+    <!-- 1. 6-Domain Research Roadmap (from 2026_RMM Introduction_v3.pdf p.6) -->
+    <section class="sub-section alt" id="roadmap">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <span class="sec-eyebrow">RESEARCH ROADMAP</span>
+            <h2 class="sec-title" data-ko="6대 핵심 연구 기술 영역" data-en="Six Core Technology Domains">6대 핵심 연구 기술 영역</h2>
+          </div>
+        </div>
+        <div class="roadmap-grid" id="roadmapGrid"></div>
+      </div>
+    </section>
+
+    <!-- 2. Unified Research Areas & Major Platforms -->
+    <section class="sub-section" id="programs">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <span class="sec-eyebrow">PROGRAMS & PLATFORMS</span>
+            <h2 class="sec-title" data-ko="주요 연구 분야 및 플랫폼" data-en="Research Programs and Platforms">주요 연구 분야 및 플랫폼</h2>
+          </div>
+          <div class="pub-filter-group" id="researchFilters"></div>
+        </div>
+
+        <div class="projects-stack" id="researchProgramsStack"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooterMount"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script>
+    (function () {
+      let activeCat = "all";
+      const expanded = new Set(["autonomous-racing", "legged-autonomy"]);
+      const activePhotoIdx = {};
+
+      function renderResearchPage(lang) {
+        const D = window.ROMOMO_DATA;
+        const t = (v) => window.ROMOMO.t(v, lang);
+
+        // Roadmap Matrix
+        document.getElementById("roadmapGrid").innerHTML = D.roadmap.map(col => `
+          <div class="roadmap-col">
+            <h3>${col.domain}</h3>
+            <ul>
+              ${col.items.map(item => `<li>${item}</li>`).join("")}
+            </ul>
+          </div>
+        `).join("");
+
+        // Category Filters
+        const cats = [
+          { key: "all", label: lang === "ko" ? `전체 (${D.research.length})` : `All (${D.research.length})` },
+          { key: "vehicle", label: lang === "ko" ? "자율주행 차량" : "Vehicles" },
+          { key: "legged", label: lang === "ko" ? "4족보행·휴머노이드" : "Legged" },
+          { key: "ugv", label: lang === "ko" ? "UGV·국방·AMR" : "UGV & AMR" },
+          { key: "pbm", label: lang === "ko" ? "PBM·디자인" : "PBM & Design" },
+          { key: "uav", label: lang === "ko" ? "무인항공기(UAV)" : "UAV" }
+        ];
+
+        const filterEl = document.getElementById("researchFilters");
+        filterEl.innerHTML = cats.map(c => `
+          <button type="button" class="filter-pill ${activeCat === c.key ? "is-active" : ""}" data-cat="${c.key}">${c.label}</button>
+        `).join("");
+
+        filterEl.querySelectorAll(".filter-pill").forEach(btn => {
+          btn.addEventListener("click", () => {
+            activeCat = btn.dataset.cat;
+            renderResearchPage(window.ROMOMO.getLang());
+          });
+        });
+
+        // Unified Expandable Programs with Interactive Sub-Thumbnails & Lightbox
+        const list = D.research.filter(r => activeCat === "all" || r.category === activeCat);
+        document.getElementById("researchProgramsStack").innerHTML = list.map(r => {
+          const isOpen = expanded.has(r.id);
+          const photos = (r.photos && r.photos.length) ? r.photos : [{ src: r.image, caption: r.title }];
+          const selIdx = Math.min(activePhotoIdx[r.id] || 0, photos.length - 1);
+          const currentPhoto = photos[selIdx];
+
+          return `
+            <article class="project-entry ${isOpen ? "is-expanded" : ""}" id="${r.id}">
+              <div class="project-entry-top">
+                <div class="project-entry-media">
+                  <button type="button" class="project-main-photo js-prog-zoom" data-id="${r.id}" aria-label="Enlarge photo">
+                    <img src="${currentPhoto.src}" alt="${t(currentPhoto.caption)}" loading="lazy">
+                    <span class="project-zoom-hint">${selIdx + 1} / ${photos.length} · ${lang === "ko" ? "확대" : "Zoom"}</span>
+                  </button>
+                  ${photos.length > 1 ? `
+                    <div class="project-thumb-strip" role="group" aria-label="Platform photos">
+                      ${photos.map((ph, i) => `
+                        <button type="button" class="project-thumb-item js-prog-thumb ${i === selIdx ? "is-active" : ""}" data-id="${r.id}" data-idx="${i}" title="${t(ph.caption)}">
+                          <img src="${ph.src}" alt="${t(ph.caption)}" loading="lazy">
+                        </button>
+                      `).join("")}
+                    </div>
+                  ` : ""}
+                </div>
+                <div class="project-entry-main">
+                  <div>
+                    <div class="project-entry-head">
+                      <span class="chip chip-brand">${r.num} · ${t(r.catLabel)}</span>
+                      <span class="chip chip-muted">${r.period}</span>
+                    </div>
+                    <h2>${t(r.title)}</h2>
+                    <p>${t(r.short)}</p>
+                    <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;">
+                      ${r.tags.map(tag => `<span class="chip chip-muted">${tag}</span>`).join("")}
+                    </div>
+                  </div>
+                  <div class="project-entry-actions">
+                    <button type="button" class="btn btn-sm btn-solid js-toggle-prog" data-id="${r.id}">
+                      ${isOpen
+                        ? (lang === "ko" ? "상세 사양 접기 ↑" : "Hide Details ↑")
+                        : (lang === "ko" ? "상세 사양 보기 ↓" : "View Details ↓")}
+                    </button>
+                    ${r.videoId ? `
+                      <button type="button" class="btn btn-sm btn-line js-prog-video" data-vid="${r.videoId}" data-title="${t(r.title).replace(/"/g, "&quot;")}">
+                        ${t(r.videoLabel)}
+                      </button>
+                    ` : ""}
+                    <a class="btn btn-sm btn-line" href="${r.externalLink.href}" target="_blank" rel="noreferrer">
+                      ${t(r.externalLink.label)} ↗
+                    </a>
+                    <a class="btn btn-sm btn-line" href="${r.paperUrl}" target="_blank" rel="noreferrer">
+                      ${lang === "ko" ? "대표 논문 원문 ↗" : "Representative Paper ↗"}
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="project-drawer">
+                <div class="project-drawer-grid">
+                  <div class="project-spec-box">
+                    <h4>${lang === "ko" ? "연구 목표" : "Objectives"}</h4>
+                    <ul>${r.goals[lang].map(item => `<li>${item}</li>`).join("")}</ul>
+                  </div>
+                  <div class="project-spec-box">
+                    <h4>${lang === "ko" ? "플랫폼 · 핵심 기술" : "Platform & Technical Specs"}</h4>
+                    <ul>${r.tech[lang].map(item => `<li>${item}</li>`).join("")}</ul>
+                  </div>
+                  <div class="project-spec-box">
+                    <h4>${lang === "ko" ? "주요 성과" : "Key Outcomes"}</h4>
+                    <ul>${r.outcomes[lang].map(item => `<li>${item}</li>`).join("")}</ul>
+                  </div>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        document.querySelectorAll(".js-toggle-prog").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.dataset.id;
+            if (expanded.has(id)) expanded.delete(id);
+            else expanded.add(id);
+            renderResearchPage(window.ROMOMO.getLang());
+          });
+        });
+
+        document.querySelectorAll(".js-prog-thumb").forEach(btn => {
+          btn.addEventListener("click", () => {
+            activePhotoIdx[btn.dataset.id] = Number(btn.dataset.idx);
+            renderResearchPage(window.ROMOMO.getLang());
+          });
+        });
+
+        document.querySelectorAll(".js-prog-zoom").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const r = D.research.find(item => item.id === btn.dataset.id);
+            if (!r) return;
+            const photos = (r.photos && r.photos.length) ? r.photos : [{ src: r.image, caption: r.title }];
+            const lbItems = photos.map(ph => ({ src: ph.src, caption: t(ph.caption) }));
+            window.ROMOMO.openLightbox(lbItems, activePhotoIdx[r.id] || 0);
+          });
+        });
+
+        document.querySelectorAll(".js-prog-video").forEach(btn => {
+          btn.addEventListener("click", () => window.ROMOMO.openVideoModal(btn.dataset.vid, btn.dataset.title));
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const hash = window.location.hash.replace("#", "");
+        if (hash) expanded.add(hash);
+        renderResearchPage(window.ROMOMO.getLang());
+        if (hash) {
+          const target = document.getElementById(hash);
+          if (target) setTimeout(() => target.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+        }
+        window.ROMOMO.onLangChange(renderResearchPage);
+      });
+    })();
+  </script>
+</body>
+</html>

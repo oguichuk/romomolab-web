@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting to Research | ROMOMO Lab</title>
+  <meta http-equiv="refresh" content="0; url=research.html">
+  <script>
+    const map = { "#romodog": "#legged-autonomy", "#kroc-2027": "#legged-autonomy", "#romo-racing": "#autonomous-racing", "#rofarm": "#pbr-design" };
+    const nextHash = map[window.location.hash] || window.location.hash || "";
+    window.location.replace("research.html" + nextHash);
+  </script>
+</head>
+<body>
+  <p>연구 및 프로젝트 페이지가 <a href="research.html">Research</a>로 통합되었습니다.</p>
+</body>
+</html>

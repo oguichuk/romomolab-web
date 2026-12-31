@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="홍익대학교 ROMOMO Lab: 자율주행 차량, 보행 로봇, 무인항공기(UAV) 및 모빌리티 디자인 연구실">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://romomolab.com/">
+  <meta property="og:title" content="ROMOMO Lab | 홍익대학교 로봇·모빌리티 연구실">
+  <meta property="og:description" content="홍익대학교 자율주행 차량, 4족보행·휴머노이드 로봇, 무인항공기(UAV) 및 목적기반모빌리티 연구실">
+  <meta property="og:image" content="https://romomolab.com/assets/images/smrc-lab.jpg">
+  <link rel="canonical" href="https://romomolab.com/">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <title>ROMOMO Lab | 홍익대학교 로봇·모빌리티 연구실</title>
+  <link rel="stylesheet" href="assets/css/layout.css?v=2">
+  <link rel="stylesheet" href="assets/css/main.css?v=2">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body data-page="home">
+  <div id="siteHeaderMount"></div>
+
+  <main>
+    <!-- 1. Full-Bleed Edge-to-Edge Hero Banner (100% Real ROMOMO Lab Photos + Real 3D CAD) -->
+    <section class="hero" id="hero" aria-label="Main Showcase">
+      <div class="hero-slides" id="heroSlides">
+        <!-- Slide 01: Hongik SMRC Indoor Lab & Track -->
+        <article class="hero-slide is-active" data-slide="0">
+          <div class="hero-photo-bg" style="background-image:url('assets/images/smrc-lab.jpg');"></div>
+          <div class="hero-scrim"></div>
+          <div class="container hero-overlay-wrap">
+            <div class="hero-copy">
+              <span class="hero-kicker">HONGIK UNIVERSITY · ROMOMO LAB</span>
+              <h1 class="hero-title" data-ko="자율주행 및 지능형 로봇 모빌리티 연구실" data-en="Autonomous Driving and Intelligent Mobility Laboratory">자율주행 및 지능형 로봇 모빌리티 연구실</h1>
+              <p class="hero-sub" data-ko="홍익대학교 ROMOMO Lab은 자율주행 차량, 4족보행·휴머노이드 로봇, 무인항공기(UAV), 목적기반모빌리티(PBM)의 기구 설계부터 측위·인지·제어 및 디자인까지 통합적으로 연구합니다." data-en="ROMOMO Lab at Hongik University conducts research across autonomous vehicles, quadruped and humanoid robots, UAVs, and purpose-based mobility, from mechanical design to localization, perception, control, and HRI.">홍익대학교 ROMOMO Lab은 자율주행 차량, 4족보행·휴머노이드 로봇, 무인항공기(UAV), 목적기반모빌리티(PBM)의 기구 설계부터 측위·인지·제어 및 디자인까지 통합적으로 연구합니다.</p>
+              <div class="hero-meta-line">
+                <span data-ko="12종 이상 자율주행 플랫폼 · 화성 SMRC 10,000 m² 실외 테스트 필드 보유" data-en="12+ Autonomous Platforms · 10,000+ m² Outdoor Test Field at Hongik SMRC">12종 이상 자율주행 플랫폼 · 화성 SMRC 10,000 m² 실외 테스트 필드 보유</span>
+              </div>
+              <div class="hero-cta">
+                <a class="btn btn-white" href="research.html" data-ko="연구 및 플랫폼 보기 →" data-en="Research & Platforms →">연구 및 플랫폼 보기 →</a>
+                <a class="btn btn-ghost-light" href="contact.html#recruiting" data-ko="대학원 · 연구원 모집" data-en="Graduate Admissions">대학원 · 연구원 모집</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Slide 02: Real ROMODOG in Snow (KRoC 2026 Grand Prize -> 2027 Entry) -->
+        <article class="hero-slide" data-slide="1">
+          <div class="hero-photo-bg" style="background-image:url('assets/images/romodog-snow.jpg');"></div>
+          <div class="hero-scrim"></div>
+          <div class="container hero-overlay-wrap">
+            <div class="hero-copy">
+              <span class="hero-kicker">KRoC 2026 GRAND PRIZE · KRoC 2027</span>
+              <h2 class="hero-title" data-ko="보행 로봇 자율주행: 4족보행 및 휴머노이드" data-en="Legged Autonomous Navigation: Quadruped and Humanoid">보행 로봇 자율주행: 4족보행 및 휴머노이드</h2>
+              <p class="hero-sub" data-ko="2026 한국로봇종합학술대회(KRoC) 사족보행 자율주행 부문 대상 수상 기술을 기반으로, 2027년 2월 대회에서는 4족보행 로봇 2대 운용 및 휴머노이드 자율주행 부문에 출전합니다." data-en="Building on the Grand Prize at KRoC 2026, our laboratory is preparing dual-quadruped operation and humanoid autonomous navigation entries for KRoC in February 2027.">2026 한국로봇종합학술대회(KRoC) 사족보행 자율주행 부문 대상 수상 기술을 기반으로, 2027년 2월 대회에서는 4족보행 로봇 2대 운용 및 휴머노이드 자율주행 부문에 출전합니다.</p>
+              <div class="hero-cta">
+                <a class="btn btn-white" href="research.html#legged-autonomy" data-ko="보행 로봇 연구 보기 →" data-en="Legged Robotics Research →">보행 로봇 연구 보기 →</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Slide 03: Real ROMOMO #82 Autonomous Racing Vehicle on Track -->
+        <article class="hero-slide" data-slide="2">
+          <div class="hero-photo-bg" style="background-image:url('assets/images/roborace-car-drive.jpg');"></div>
+          <div class="hero-scrim"></div>
+          <div class="container hero-overlay-wrap">
+            <div class="hero-copy">
+              <span class="hero-kicker">2026 AUTONOMOUS ROBOT RACE · EV COMPETITION</span>
+              <h2 class="hero-title" data-ko="실차 주행과 경진대회로 검증하는 자율주행 기술" data-en="Autonomous Driving Validated on Proving Grounds">실차 주행과 경진대회로 검증하는 자율주행 기술</h2>
+              <p class="hero-sub" data-ko="2026 자율주행 로봇레이스 2차대회 우수상·장려상, 제5회 국제 대학생 EV 자율주행 경진대회 입상, 제6회 국방로봇학회 우수포스터상 등 학술 연구와 현장 실증을 함께 수행합니다." data-en="Combining peer-reviewed research with proving-ground validation across the 2026 Autonomous Robot Race, International Autonomous EV Competition, and Defense Robotics Conference.">2026 자율주행 로봇레이스 2차대회 우수상·장려상, 제5회 국제 대학생 EV 자율주행 경진대회 입상, 제6회 국방로봇학회 우수포스터상 등 학술 연구와 현장 실증을 함께 수행합니다.</p>
+              <div class="hero-cta">
+                <a class="btn btn-white" href="research.html#autonomous-racing" data-ko="자율주행 연구 보기 →" data-en="Autonomous Vehicle Research →">자율주행 연구 보기 →</a>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Slide 04: Real 3D CAD Assembly (Autonomous Racing 1/2 Platform) over Robot Race Field Activity -->
+        <article class="hero-slide" data-slide="3">
+          <div class="hero-studio-bg" style="background-image:url('assets/images/roborace-pit.jpg');"></div>
+          <div class="hero-studio-scrim"></div>
+          <canvas id="hero3dCanvas" aria-label="Interactive 3D Autonomous Racing 1/2 Platform CAD"></canvas>
+          <div class="studio-controls">
+            <span class="studio-pill" id="studioModelName">Autonomous Racing 1/2 Platform (3D CAD)</span>
+            <button type="button" class="studio-pill" id="resetViewBtn" data-ko="시점 초기화" data-en="Reset View">시점 초기화</button>
+            <button type="button" class="studio-pill" id="loadModelBtn" data-ko="3D 모델 불러오기" data-en="Load 3D Model">3D 모델 불러오기</button>
+            <input type="file" id="customModelInput" accept=".glb,.gltf,.obj,.stl" hidden>
+          </div>
+          <div class="container hero-overlay-wrap">
+            <div class="hero-copy">
+              <span class="hero-kicker">AUTONOMOUS RACING · ROMOMO LAB</span>
+              <h2 class="hero-title" data-ko="Autonomous Racing" data-en="Autonomous Racing">Autonomous Racing</h2>
+              <p class="hero-sub" data-ko="다양한 스케일의 자율주행 플랫폼을 기반으로 GPS, LiDAR, Camera 등 다중 센서 융합과 자율주행 알고리즘을 설계하고, 실제 트랙과 주행 환경에서 실차 검증을 수행합니다." data-en="Across multiple autonomous vehicle platforms, we design GPS, LiDAR, and camera sensor fusion and autonomous driving algorithms, validating them through real-vehicle track testing.">다양한 스케일의 자율주행 플랫폼을 기반으로 GPS, LiDAR, Camera 등 다중 센서 융합과 자율주행 알고리즘을 설계하고, 실제 트랙과 주행 환경에서 실차 검증을 수행합니다.</p>
+              <div class="hero-cta">
+                <a class="btn btn-white" href="research.html#autonomous-racing" data-ko="자율주행 연구 보기 →" data-en="Autonomous Racing Research →">자율주행 연구 보기 →</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Bottom Controls + Clean Horizontal Thumbnail Rail -->
+      <div class="hero-bottom-bar">
+        <div class="container hero-bottom-inner">
+          <div class="hero-ctrl">
+            <div class="hero-counter"><strong id="heroSlideIndex">01</strong> <span>/ 04</span></div>
+            <div class="hero-progress"><div class="hero-progress-fill is-running" id="heroProgressFill"></div></div>
+            <div class="hero-ctrl-btns">
+              <button type="button" class="hero-ctrl-btn" id="heroPrevBtn" aria-label="Previous slide">‹</button>
+              <button type="button" class="hero-ctrl-btn" id="heroPauseBtn" aria-label="Pause or play carousel">❚❚</button>
+              <button type="button" class="hero-ctrl-btn" id="heroNextBtn" aria-label="Next slide">›</button>
+            </div>
+          </div>
+
+          <div class="hero-thumbs" role="tablist" aria-label="Hero slide thumbnails">
+            <button type="button" class="hero-thumb-btn is-active" data-target="0" aria-selected="true">
+              <img src="assets/images/smrc-lab.jpg" alt="Hongik SMRC Lab">
+              <span class="hero-thumb-label">01 SMRC Lab</span>
+            </button>
+            <button type="button" class="hero-thumb-btn" data-target="1" aria-selected="false">
+              <img src="assets/images/romodog-snow.jpg" alt="ROMODOG in snow">
+              <span class="hero-thumb-label">02 KRoC · ROMODOG</span>
+            </button>
+            <button type="button" class="hero-thumb-btn" data-target="2" aria-selected="false">
+              <img src="assets/images/roborace-car-drive.jpg" alt="ROMOMO Autonomous Robot Race">
+              <span class="hero-thumb-label">03 Robot Race</span>
+            </button>
+            <button type="button" class="hero-thumb-btn" data-target="3" aria-selected="false">
+              <img src="assets/images/cad-3d-thumb.jpg" alt="Autonomous Racing 3D Platform">
+              <span class="hero-thumb-label">04 Autonomous Racing</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. TOP FOLD: Latest News & Recent Publications -->
+    <section class="feed-sec" id="boards">
+      <div class="container">
+        <div class="feed-grid">
+          <div class="feed-panel">
+            <div class="feed-head">
+              <h2 data-ko="최신 소식 및 공지" data-en="Latest News & Notices">최신 소식 및 공지</h2>
+              <a class="sec-more" href="news.html" data-ko="전체 보기 →" data-en="View All →">전체 보기 →</a>
+            </div>
+            <div class="feed-tabs" role="tablist">
+              <button type="button" class="feed-tab is-active" data-news-filter="all" data-ko="전체" data-en="All">전체</button>
+              <button type="button" class="feed-tab" data-news-filter="award" data-ko="수상·전시" data-en="Awards & Expo">수상·전시</button>
+              <button type="button" class="feed-tab" data-news-filter="notice" data-ko="연구·모집" data-en="Lab & Join">연구·모집</button>
+            </div>
+            <ul class="board-list" id="homeNewsList"></ul>
+          </div>
+
+          <div class="feed-panel">
+            <div class="feed-head">
+              <h2 data-ko="최근 발표 논문" data-en="Recent Publications">최근 발표 논문</h2>
+              <a class="sec-more" id="homePubMoreLink" href="publications.html">전체 30편 →</a>
+            </div>
+            <div class="feed-tabs" role="tablist">
+              <button type="button" class="feed-tab is-active" data-pub-filter="all" data-ko="전체" data-en="All">전체</button>
+              <button type="button" class="feed-tab" data-pub-filter="intl" data-ko="SCIE" data-en="SCIE">SCIE</button>
+              <button type="button" class="feed-tab" data-pub-filter="scopus" data-ko="SCOPUS" data-en="SCOPUS">SCOPUS</button>
+              <button type="button" class="feed-tab" data-pub-filter="conference" data-ko="학술대회" data-en="Conference">학술대회</button>
+            </div>
+            <ul class="board-list" id="homePubList"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Unified Research & Platforms Showcase (No Redundant Split!) -->
+    <section class="feature-sec" id="research">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <span class="sec-eyebrow">RESEARCH & PLATFORMS</span>
+            <h2 class="sec-title" data-ko="연구 분야 및 주요 플랫폼" data-en="Research Areas and Platforms">연구 분야 및 주요 플랫폼</h2>
+            <p class="sec-desc" data-ko="기구 설계, 센서 인지, 자율주행 제어 및 산업 디자인을 연계하여 실제 운용 환경에서 검증되는 연구를 수행합니다." data-en="Integrating mechanical design, sensor perception, autonomous control, and industrial design across six core platforms.">기구 설계, 센서 인지, 자율주행 제어 및 산업 디자인을 연계하여 실제 운용 환경에서 검증되는 연구를 수행합니다.</p>
+          </div>
+          <a class="sec-more" href="research.html" data-ko="전체 연구·사양 보기 →" data-en="All Research & Specs →">전체 연구·사양 보기 →</a>
+        </div>
+        <div class="projects-grid" id="homeResearchUnified"></div>
+      </div>
+    </section>
+
+    <!-- 3.5. Lab in Action — 5-Photo Editorial Field Mosaic -->
+    <section class="action-sec" id="lab-in-action">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <span class="sec-eyebrow">LAB IN ACTION</span>
+            <h2 class="sec-title" data-ko="연구 및 경진대회 현장 기록" data-en="Field Trials and Competition Highlights">연구 및 경진대회 현장 기록</h2>
+            <p class="sec-desc" data-ko="학술대회 발표, 야외 실차 주행 및 경진대회 현장의 주요 기록입니다. 사진을 클릭하면 크게 볼 수 있습니다." data-en="Selected moments from conferences, proving-ground tests, and autonomous racing competitions. Click any photo to enlarge.">학술대회 발표, 야외 실차 주행 및 경진대회 현장의 주요 기록입니다. 사진을 클릭하면 크게 볼 수 있습니다.</p>
+          </div>
+          <a class="sec-more" href="news.html#photo-archive" data-ko="전체 포토 갤러리 →" data-en="Full Photo Archive →">전체 포토 갤러리 →</a>
+        </div>
+        <div class="action-mosaic" id="homeActionMosaic"></div>
+
+        <div class="video-sub-head">
+          <h3 data-ko="대회 및 실차 주행 영상 (YouTube)" data-en="Competition and Driving Videos (YouTube)">대회 및 실차 주행 영상 (YouTube)</h3>
+          <a class="sec-more" href="news.html#videos" data-ko="전체 영상 보기 →" data-en="All Videos →">전체 영상 보기 →</a>
+        </div>
+        <div class="video-strip-grid" id="homeVideoStrip"></div>
+      </div>
+    </section>
+
+    <!-- 4. Lab Overview & Infrastructure Facts -->
+    <section class="about-band" id="about">
+      <div class="container">
+        <div class="about-split">
+          <div class="about-copy">
+            <span class="sec-eyebrow">ABOUT ROMOMO LAB</span>
+            <h2 data-ko="홍익대학교 ROMOMO Lab (Robot · Mobility · Motors)" data-en="ROMOMO Lab, Hongik University (Robot · Mobility · Motors)">홍익대학교 ROMOMO Lab (Robot · Mobility · Motors)</h2>
+            <p data-ko="2017년 출범하여 서울캠퍼스 연구실·프로토타이핑 랩, 화성 4차산업혁명캠퍼스 홍익 SMRC(10,000 m² 실외 테스트 필드), RMM 파주 팩토리 및 Mobile Lab을 기반으로 12종 이상의 자율주행 플랫폼을 직접 제작·검증합니다." data-en="Founded in 2017, ROMOMO Lab operates Seoul research and prototyping labs, the 10,000+ m² outdoor proving ground at Hongik SMRC (Hwaseong), RMM Paju Factory, and a Mobile Lab, maintaining over 12 autonomous platforms.">2017년 출범하여 서울캠퍼스 연구실·프로토타이핑 랩, 화성 4차산업혁명캠퍼스 홍익 SMRC(10,000 m² 실외 테스트 필드), RMM 파주 팩토리 및 Mobile Lab을 기반으로 12종 이상의 자율주행 플랫폼을 직접 제작·검증합니다.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;">
+              <a class="btn btn-solid" href="about.html" data-ko="연구실 소개 · 인프라 →" data-en="Overview & Facilities →">연구실 소개 · 인프라 →</a>
+              <a class="btn btn-line" href="people.html" data-ko="구성원 보기" data-en="People">구성원 보기</a>
+              <a class="btn btn-line" href="contact.html" data-ko="대학원 모집 · 협력 문의" data-en="Admissions & Contact">대학원 모집 · 협력 문의</a>
+            </div>
+          </div>
+
+          <div class="about-stats">
+            <div class="stat-item">
+              <strong>12+</strong>
+              <span data-ko="보유 자율주행 플랫폼" data-en="Owned Platforms">보유 자율주행 플랫폼</span>
+            </div>
+            <div class="stat-item">
+              <strong id="homeStatPubCount">30</strong>
+              <span data-ko="발표 논문 (2017–2026)" data-en="Publications">발표 논문 (2017–2026)</span>
+            </div>
+            <div class="stat-item">
+              <strong>10,000m²</strong>
+              <span data-ko="화성 실외 테스트필드" data-en="Outdoor Proving Ground">화성 실외 테스트필드</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Related Societies & Institutions -->
+    <section class="partners-sec" aria-label="Related Institutions">
+      <div class="container">
+        <div class="partners-label" data-ko="관련 학회 및 기관 링크" data-en="Related Societies & Links">관련 학회 및 기관 링크</div>
+        <div class="partners-grid" id="homePartnersGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooterMount"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script type="module" src="assets/js/hero3d.js?v=2"></script>
+  <script>
+    (function () {
+      let currentNewsFilter = "all";
+      let currentPubFilter = "all";
+
+      const TOTAL_SLIDES = 4;
+      let activeSlide = 0;
+      let isPaused = false;
+      let autoTimer = null;
+
+      function restartProgress() {
+        const bar = document.getElementById("heroProgressFill");
+        if (!bar) return;
+        bar.classList.remove("is-running");
+        void bar.offsetWidth;
+        if (!isPaused) bar.classList.add("is-running");
+      }
+
+      function goToSlide(index, manual = false) {
+        activeSlide = (index + TOTAL_SLIDES) % TOTAL_SLIDES;
+        document.querySelectorAll(".hero-slide").forEach(el => {
+          el.classList.toggle("is-active", Number(el.dataset.slide) === activeSlide);
+        });
+        document.querySelectorAll(".hero-thumb-btn").forEach(btn => {
+          const isAct = Number(btn.dataset.target) === activeSlide;
+          btn.classList.toggle("is-active", isAct);
+          btn.setAttribute("aria-selected", String(isAct));
+        });
+        const idxEl = document.getElementById("heroSlideIndex");
+        if (idxEl) idxEl.textContent = String(activeSlide + 1).padStart(2, "0");
+
+        if (manual && activeSlide === 3) {
+          isPaused = true;
+          updatePauseBtn();
+        }
+        resetTimer();
+      }
+
+      function updatePauseBtn() {
+        const btn = document.getElementById("heroPauseBtn");
+        if (btn) btn.textContent = isPaused ? "▶" : "❚❚";
+      }
+
+      function resetTimer() {
+        clearInterval(autoTimer);
+        restartProgress();
+        if (!isPaused) {
+          autoTimer = setInterval(() => goToSlide(activeSlide + 1), 7500);
+        }
+      }
+
+      function renderHome(lang) {
+        const D = window.ROMOMO_DATA;
+        const t = (v) => window.ROMOMO.t(v, lang);
+
+        renderHomeNews(lang);
+        renderHomePubs(lang);
+
+        // Unified 6-Card Research & Platforms Grid
+        document.getElementById("homeResearchUnified").innerHTML = D.research.map(r => `
+          <a class="research-card" href="research.html#${r.id}">
+            <div class="research-thumb">
+              <img src="${r.image}" alt="${t(r.title)}" loading="lazy">
+            </div>
+            <div class="research-body">
+              <span class="research-num">${r.num} · ${t(r.catLabel)}</span>
+              <h3>${t(r.title)}</h3>
+              <p>${t(r.short)}</p>
+              <div class="research-tags">
+                ${r.tags.slice(0, 3).map(tag => `<span class="chip chip-muted">${tag}</span>`).join("")}
+              </div>
+            </div>
+          </a>
+        `).join("");
+
+        // 5-Photo "Lab in Action" Mosaic (Lead + 4 Grid)
+        const mosaicPhotos = D.photoArchive.slice(0, 5);
+        const lbSet = mosaicPhotos.map(item => ({ src: item.src, caption: `${item.date} · ${t(item.title)}` }));
+        document.getElementById("homeActionMosaic").innerHTML = `
+          <button type="button" class="action-tile is-lead js-mosaic-open" data-idx="0">
+            <img src="${mosaicPhotos[0].src}" alt="${t(mosaicPhotos[0].title)}" loading="lazy">
+            <span class="action-caption">
+              <span>${mosaicPhotos[0].date}</span>
+              <strong>${t(mosaicPhotos[0].title)}</strong>
+            </span>
+          </button>
+          <div class="action-right-grid">
+            ${mosaicPhotos.slice(1).map((p, i) => `
+              <button type="button" class="action-tile js-mosaic-open" data-idx="${i + 1}">
+                <img src="${p.src}" alt="${t(p.title)}" loading="lazy">
+                <span class="action-caption">
+                  <span>${p.date}</span>
+                  <strong>${t(p.title)}</strong>
+                </span>
+              </button>
+            `).join("")}
+          </div>
+        `;
+        document.querySelectorAll(".js-mosaic-open").forEach(btn => {
+          btn.addEventListener("click", () => window.ROMOMO.openLightbox(lbSet, Number(btn.dataset.idx)));
+        });
+
+        // 3-Video Competition Strip (Official YouTube Channel)
+        const homeVids = (D.videos || []).slice(0, 4);
+        const vidStripEl = document.getElementById("homeVideoStrip");
+        if (vidStripEl && homeVids.length) {
+          vidStripEl.innerHTML = homeVids.map(v => `
+            <button type="button" class="video-card js-video-open" data-vid="${v.id}" data-title="${t(v.title).replace(/"/g, "&quot;")}">
+              <div class="video-thumb">
+                <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="${t(v.title)}" loading="lazy">
+                <span class="video-play-btn" aria-hidden="true">▶</span>
+                <span class="video-tag-pill">${t(v.tag)}</span>
+              </div>
+              <div class="video-meta">
+                <span>${v.date}</span>
+                <strong>${t(v.title)}</strong>
+              </div>
+            </button>
+          `).join("");
+          vidStripEl.querySelectorAll(".js-video-open").forEach(btn => {
+            btn.addEventListener("click", () => window.ROMOMO.openVideoModal(btn.dataset.vid, btn.dataset.title));
+          });
+        }
+
+        document.getElementById("homePartnersGrid").innerHTML = D.partners.map(p => `
+          <a class="partner-card" href="${p.href}" target="_blank" rel="noreferrer">
+            <strong>${p.name}</strong>
+            <span>${t(p.sub)} ↗</span>
+          </a>
+        `).join("");
+      }
+
+      function renderHomeNews(lang) {
+        const D = window.ROMOMO_DATA;
+        const t = (v) => window.ROMOMO.t(v, lang);
+        const filtered = D.news.filter(n => {
+          if (currentNewsFilter === "all") return true;
+          if (currentNewsFilter === "award") return n.category === "award" || n.category === "exhibition";
+          return n.category === "activity" || n.category === "recruit" || n.category === "notice";
+        }).slice(0, 5);
+
+        document.getElementById("homeNewsList").innerHTML = filtered.map(n => `
+          <li class="board-row">
+            <a href="news.html#${n.id}">
+              <span class="board-row-main">
+                <span class="badge-cat" data-tone="${n.category}">${t(n.catLabel)}</span>
+                <span class="board-row-title">${t(n.title)}</span>
+              </span>
+              <span class="board-row-date">${n.date}</span>
+            </a>
+          </li>
+        `).join("");
+      }
+
+      function renderHomePubs(lang) {
+        const D = window.ROMOMO_DATA;
+        const total = D.publications.length;
+        const moreEl = document.getElementById("homePubMoreLink");
+        const statEl = document.getElementById("homeStatPubCount");
+        if (moreEl) moreEl.textContent = lang === "ko" ? `전체 ${total}편 →` : `All ${total} Papers →`;
+        if (statEl) statEl.textContent = String(total);
+
+        const filtered = D.publications.filter(p => {
+          if (currentPubFilter === "all") return true;
+          if (currentPubFilter === "scopus") return p.index === "SCOPUS";
+          return p.type === currentPubFilter;
+        }).slice(0, 5);
+
+        document.getElementById("homePubList").innerHTML = filtered.map(p => {
+          const href = p.url || `https://www.dbpia.co.kr/journal/articleDetail?nodeId=${p.node}`;
+          const tone = p.index === "SCIE" ? "scie" : p.index === "SCOPUS" ? "scopus" : p.index === "KCI" ? "kci" : "conference";
+          const badge = p.index === "SCIE"
+            ? "SCIE"
+            : p.index === "SCOPUS"
+              ? "SCOPUS"
+              : p.index === "KCI"
+                ? "KCI"
+                : (lang === "ko" ? "학술대회" : "CONF");
+          return `
+            <li class="board-row">
+              <a href="${href}" target="_blank" rel="noreferrer">
+                <span class="board-row-main">
+                  <span class="badge-cat" data-tone="${tone}">${badge}</span>
+                  <span class="board-row-title">${p.title}</span>
+                </span>
+                <span class="board-row-date">${p.date}</span>
+              </a>
+            </li>
+          `;
+        }).join("");
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        document.getElementById("heroPrevBtn").addEventListener("click", () => goToSlide(activeSlide - 1, true));
+        document.getElementById("heroNextBtn").addEventListener("click", () => goToSlide(activeSlide + 1, true));
+        document.getElementById("heroPauseBtn").addEventListener("click", () => {
+          isPaused = !isPaused;
+          updatePauseBtn();
+          resetTimer();
+        });
+
+        document.querySelectorAll(".hero-thumb-btn").forEach(btn => {
+          btn.addEventListener("click", () => goToSlide(Number(btn.dataset.target), true));
+        });
+
+        document.querySelectorAll("[data-news-filter]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll("[data-news-filter]").forEach(x => x.classList.remove("is-active"));
+            btn.classList.add("is-active");
+            currentNewsFilter = btn.dataset.newsFilter;
+            renderHomeNews(window.ROMOMO.getLang());
+          });
+        });
+
+        document.querySelectorAll("[data-pub-filter]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll("[data-pub-filter]").forEach(x => x.classList.remove("is-active"));
+            btn.classList.add("is-active");
+            currentPubFilter = btn.dataset.pubFilter;
+            renderHomePubs(window.ROMOMO.getLang());
+          });
+        });
+
+        resetTimer();
+        renderHome(window.ROMOMO.getLang());
+        window.ROMOMO.onLangChange(renderHome);
+      });
+    })();
+  </script>
+</body>
+</html>

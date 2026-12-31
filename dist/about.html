@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="홍익대학교 ROMOMO Lab 소개, 연구 방향, 화성 SMRC 실외 테스트 필드 및 주요 연혁">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://romomolab.com/about.html">
+  <meta property="og:title" content="About | ROMOMO Lab">
+  <meta property="og:description" content="홍익대학교 ROMOMO Lab 소개, 연구 방향, 화성 SMRC 실외 테스트 필드 및 주요 연혁">
+  <meta property="og:image" content="https://romomolab.com/assets/images/smrc-field.jpg">
+  <link rel="canonical" href="https://romomolab.com/about.html">
+  <link rel="icon" type="image/png" href="assets/images/favicon.png">
+  <title>About | ROMOMO Lab</title>
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/subpage.css">
+</head>
+<body data-page="about">
+  <div id="siteHeaderMount"></div>
+
+  <main>
+    <section class="page-banner">
+      <div class="container page-banner-inner">
+        <div class="breadcrumb">
+          <a href="index.html">Home</a> <span>/</span> <strong data-ko="연구실 소개" data-en="About">연구실 소개</strong>
+        </div>
+        <h1 data-ko="About ROMOMO Lab" data-en="About ROMOMO Lab">About ROMOMO Lab</h1>
+        <p data-ko="홍익대학교 기계시스템디자인공학과 및 국제디자인전문대학원(IDAS)을 기반으로 로봇, 모빌리티, 전동 구동 시스템을 연구합니다." data-en="Research in robotics, autonomous mobility, and electric drive systems at Hongik University.">홍익대학교 기계시스템디자인공학과 및 국제디자인전문대학원(IDAS)을 기반으로 로봇, 모빌리티, 전동 구동 시스템을 연구합니다.</p>
+      </div>
+    </section>
+
+    <section class="sub-section" id="vision">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <span class="sec-eyebrow">OVERVIEW</span>
+            <h2 class="sec-title" data-ko="연구 방향 및 핵심 영역" data-en="Research Scope and Core Areas">연구 방향 및 핵심 영역</h2>
+            <p class="sec-desc" data-ko="기구 설계와 전동 구동에서 출발하여 센서 인지, 자율주행 제어 및 인간 중심 모빌리티 디자인까지 일관된 연구 체계를 운영합니다." data-en="Conducting research from mechanical structures and electric actuation to sensor perception, autonomous control, and human-centered mobility design.">기구 설계와 전동 구동에서 출발하여 센서 인지, 자율주행 제어 및 인간 중심 모빌리티 디자인까지 일관된 연구 체계를 운영합니다.</p>
+          </div>
+        </div>
+        <div class="pillar-grid" id="aboutPillars"></div>
+      </div>
+    </section>
+
+    <section class="sub-section alt" id="facilities">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <span class="sec-eyebrow">FACILITIES & TESTBEDS</span>
+            <h2 class="sec-title" data-ko="연구 인프라 및 실외 테스트 필드" data-en="Research Infrastructure and Proving Grounds">연구 인프라 및 실외 테스트 필드</h2>
+            <p class="sec-desc" data-ko="서울캠퍼스 연구실·프로토타이핑 랩, 화성 SMRC(10,000 m² 실외 테스트 필드), 파주 팩토리 및 Mobile Lab을 운영합니다." data-en="Operating Seoul campus labs, the 10,000+ m² outdoor proving ground at Hwaseong SMRC, Paju Factory, and a Mobile Lab.">서울캠퍼스 연구실·프로토타이핑 랩, 화성 SMRC(10,000 m² 실외 테스트 필드), 파주 팩토리 및 Mobile Lab을 운영합니다.</p>
+          </div>
+        </div>
+        <div class="facility-photo-grid" id="aboutFacilities"></div>
+      </div>
+    </section>
+
+    <section class="sub-section" id="history">
+      <div class="container">
+        <div class="sec-head">
+          <div>
+            <span class="sec-eyebrow">HISTORY</span>
+            <h2 class="sec-title" data-ko="주요 연혁" data-en="Lab Milestones">주요 연혁</h2>
+          </div>
+        </div>
+        <div class="timeline" id="aboutTimeline"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooterMount"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/common.js"></script>
+  <script>
+    (function () {
+      function renderAbout(lang) {
+        const D = window.ROMOMO_DATA;
+        const t = (v) => window.ROMOMO.t(v, lang);
+
+        const pillars = [
+          {
+            num: "01 / ROBOT",
+            title: { ko: "Robot: 보행 로봇 및 무인항공기", en: "Robot: Legged Robots and UAVs" },
+            desc: {
+              ko: "4족보행 로봇(ROMODOG), 휴머노이드 자율주행 플랫폼, 자율비행 무인항공기(UAV) 및 작업용 모듈형 로봇(ROFARM)의 인지·경로 계획·제어를 연구합니다.",
+              en: "Perception, path planning, and control for quadruped robots (ROMODOG), humanoid platforms, unmanned aerial vehicles (UAVs), and modular field robots (ROFARM)."
+            }
+          },
+          {
+            num: "02 / MOBILITY",
+            title: { ko: "Mobility: 자율주행 및 모빌리티 디자인", en: "Mobility: Autonomous Driving and Design" },
+            desc: {
+              ko: "다중 GNSS, LiDAR 및 Depth Camera 기반 정밀 측위·경로 추종 알고리즘과 목적기반차량(ROMOB)·HRI 설계를 연계하여 연구합니다.",
+              en: "High-precision localization and path tracking using multi-GNSS, LiDAR, and depth cameras, integrated with purpose-built vehicle (ROMOB) and HRI design."
+            }
+          },
+          {
+            num: "03 / MOTORS",
+            title: { ko: "Motors: 전동 구동 및 플랫폼 제어", en: "Motors: Electric Actuation and Control" },
+            desc: {
+              ko: "인휠(In-Wheel) 독립구동 능동 조향, 4륜 독립구동 휠 슬립 검출·보상 제어 및 고하중 전동 차대 설계를 통해 이동 플랫폼의 동역학 성능을 향상시킵니다.",
+              en: "Independent in-wheel active steering, 4WD wheel-slip detection and compensation, and heavy-duty electric chassis design to improve vehicle dynamics."
+            }
+          }
+        ];
+
+        document.getElementById("aboutPillars").innerHTML = pillars.map(p => `
+          <article class="pillar-card">
+            <span class="pillar-num">${p.num}</span>
+            <h3>${t(p.title)}</h3>
+            <p>${t(p.desc)}</p>
+          </article>
+        `).join("");
+
+        const facLbItems = D.facilities.map(f => ({ src: f.image, caption: `${t(f.name)} · ${t(f.desc)}` }));
+        document.getElementById("aboutFacilities").innerHTML = D.facilities.map((f, idx) => `
+          <article class="facility-card">
+            <button type="button" class="facility-thumb js-fac-zoom" data-idx="${idx}" aria-label="${t(f.name)}">
+              <img src="${f.image}" alt="${t(f.name)}" loading="lazy">
+            </button>
+            <div class="facility-body">
+              <strong>${t(f.name)}</strong>
+              <p>${t(f.desc)}</p>
+            </div>
+          </article>
+        `).join("");
+        document.querySelectorAll(".js-fac-zoom").forEach(btn => {
+          btn.addEventListener("click", () => window.ROMOMO.openLightbox(facLbItems, Number(btn.dataset.idx)));
+        });
+
+        document.getElementById("aboutTimeline").innerHTML = D.history.map(h => `
+          <article class="timeline-item">
+            <div class="timeline-year">${h.year}</div>
+            <div class="timeline-body">
+              <h4>${t(h.title)}</h4>
+              <p>${t(h.desc)}</p>
+            </div>
+          </article>
+        `).join("");
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        renderAbout(window.ROMOMO.getLang());
+        window.ROMOMO.onLangChange(renderAbout);
+      });
+    })();
+  </script>
+</body>
+</html>
