@@ -47,7 +47,8 @@
   margin: 10px 0 0;
   font-size: 15.5px;
   color: var(--muted);
-  max-width: 720px;
+  max-width: 960px;
+  word-break: keep-all;
 }
 
 .sub-section {
